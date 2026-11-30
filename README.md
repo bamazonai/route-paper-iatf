@@ -39,6 +39,8 @@ Desarrollar y validar un sistema que genere señales de inversión combinando ma
 
 Cada carpeta de fase explica qué se hace, por qué, con qué método, qué se estudia y cuál es el hito que la cierra.
 
+Para el curso **IA aplicado a FinTech** hay una versión corta, con un robo-advisor para bancos como línea de trabajo: [docs/hoja-de-ruta-iatf.md](docs/hoja-de-ruta-iatf.md).
+
 ---
 
 ## Cómo lo vamos a lograr
@@ -115,6 +117,7 @@ route-paper-iatf/
 │   ├── 05-copiloto-plataforma-y-defensa/
 │   └── 06-paper-trading-y-producto/
 ├── docs/
+│   ├── hoja-de-ruta-iatf.md      # versión corta para el curso IA aplicado a FinTech
 │   ├── metodologia-proyecto.md   # CRISP-DM, sprints y vigilancia
 │   ├── metodologia-estudio.md    # ciclo de estudio y Gemini Notebook
 │   └── glosario.md               # términos de mercado y validación
