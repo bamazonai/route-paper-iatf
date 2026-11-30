@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="../../assets/img/fase-03.svg" alt="Fase 03: Features y modelado" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fase-03-oscuro.svg">
+    <img src="../../assets/img/fase-03.svg" alt="Fase 03: Features y modelado" width="100%">
+  </picture>
 </p>
 
 [← Fase 2](../02-datos-y-eda/) · [Inicio](../../README.md) · [Fase 4 →](../04-senales-y-validacion/)

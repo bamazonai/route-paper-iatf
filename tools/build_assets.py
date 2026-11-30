@@ -22,18 +22,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTS = os.path.join(ROOT, "assets", "fonts")
 OUT = os.path.join(ROOT, "assets", "img")
 
-# Paleta
-C = {
-    "rojo": "#D91E2B",
-    "rojo_p": "#8E1520",
-    "tinta": "#141414",
-    "hueso": "#FAF7F2",
-    "blanco": "#FFFFFF",
-    "gris": "#6B655E",
-    "linea": "#DDD6CB",
-    "suave": "#F1ECE4",
-    "rosado": "#FBEAEA",
+# Paletas. "rojo" es para texto y trazos; "rojo_fill" para rellenos con texto blanco encima.
+# "papel" es el fondo de las tarjetas; "blanco" queda solo para texto sobre rojo.
+TEMAS = {
+    "claro": {
+        "rojo": "#D91E2B", "rojo_fill": "#D91E2B", "rojo_p": "#8E1520",
+        "tinta": "#141414", "hueso": "#FAF7F2", "papel": "#FFFFFF", "blanco": "#FFFFFF",
+        "gris": "#6B655E", "linea": "#DDD6CB", "suave": "#F1ECE4", "rosado": "#FBEAEA",
+    },
+    "oscuro": {
+        "rojo": "#F0505B", "rojo_fill": "#D91E2B", "rojo_p": "#8E1520",
+        "tinta": "#F3EEE6", "hueso": "#161412", "papel": "#1F1C19", "blanco": "#FFFFFF",
+        "gris": "#A39B91", "linea": "#3A352F", "suave": "#24201C", "rosado": "#3A1A1D",
+    },
 }
+C = dict(TEMAS["claro"])
+
+
+def tema(nombre):
+    C.clear()
+    C.update(TEMAS[nombre])
 
 W = 1280  # ancho de todas las piezas
 M = 64    # margen lateral
@@ -168,33 +176,35 @@ def line(d, color=None, sw=1.5, dash=None, arrow=True):
     return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"{da}{mk}/>'
 
 
-DEFS = (
-    '<defs><marker id="flecha" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" '
-    f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{C["gris"]}"/></marker></defs>'
-)
+def defs():
+    return (
+        '<defs><marker id="flecha" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" '
+        f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{C["gris"]}"/></marker></defs>'
+    )
 
 
 def doc(h, body, title):
-    defs = DEFS.replace("</defs>", "".join(GLYPHS.defs) + "</defs>")
+    d = defs().replace("</defs>", "".join(GLYPHS.defs) + "</defs>")
     GLYPHS.reset()
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{h}" '
-        f'viewBox="0 0 {W} {h}" role="img" aria-label="{title}"><title>{title}</title>{defs}'
+        f'viewBox="0 0 {W} {h}" role="img" aria-label="{title}"><title>{title}</title>{d}'
         + rect(0.5, 0.5, W - 1, h - 1, C["hueso"], C["linea"], 1, rx=20)
         + body
         + "</svg>"
     )
 
 
-ESTADOS = {
-    "Completado": dict(fill=C["rojo"], stroke=C["rojo"], text=C["blanco"]),
-    "En curso": dict(fill=C["blanco"], stroke=C["rojo"], text=C["rojo"]),
+def estados():
+    return {
+    "Completado": dict(fill=C["rojo_fill"], stroke=C["rojo_fill"], text=C["blanco"]),
+    "En curso": dict(fill=C["papel"], stroke=C["rojo"], text=C["rojo"]),
     "Pendiente": dict(fill="none", stroke=C["linea"], text=C["gris"]),
-}
+    }
 
 
 def pill(estado, x, y, anchor="start"):
-    st = ESTADOS[estado]
+    st = estados()[estado]
     label = estado.upper()
     tw = SANS_B.width(label, 11, 1.2)
     w, h = tw + 24, 24
@@ -243,42 +253,64 @@ FASES = [
 
 # ---------------------------------------------------------------- banner
 def banner():
-    h = 400
-    b = rect(M + 16, 96, 48, 4, C["rojo"], rx=2)
-    b += T("HOJA DE RUTA  ·  TIF CEIA  ·  FIUBA", M + 16, 140, SANS_B, 14, C["rojo"], ls=2.2)
+    h = 420
+    b = rect(M + 16, 100, 48, 4, C["rojo"], rx=2)
+    b += T("HOJA DE RUTA  ·  TIF CEIA  ·  FIUBA", M + 16, 144, SANS_B, 14, C["rojo"], ls=2.2)
     t1 = "Señales de inversión"
     pre, acc = "con ML, NLP y eventos de ", "ciberseguridad"
-    b += T(t1, M + 16, 222, SERIF, 70, C["tinta"])
-    b += T(pre, M + 16, 278, SERIF, 38, C["tinta"])
-    b += T(acc, M + 16 + SERIF.width(pre, 38), 278, SERIF, 38, C["rojo"])
-    b += T("Byron García   ·   Director: Esp. Ing. Abraham Rodríguez", M + 16, 338, SANS, 16, C["gris"])
+    b += T(t1, M + 16, 228, SERIF, 70, C["tinta"])
+    b += T(pre, M + 16, 284, SERIF, 38, C["tinta"])
+    b += T(acc, M + 16 + SERIF.width(pre, 38), 284, SERIF, 38, C["rojo"])
+    b += T("Byron García   ·   Director: Esp. Ing. Abraham Rodríguez", M + 16, 344, SANS, 16, C["gris"])
     right = M + 16 + max(SERIF.width(t1, 70), SERIF.width(pre + acc, 38))
 
-    # Motivo de velas: serie fija, no aleatoria
-    closes = [52, 48, 55, 51, 58, 62, 57, 64, 61, 69, 66, 74, 71, 80]
-    x0, step = max(right + 80, 900), 24
-    lo, hi = 110, 330
-    vmin, vmax = 38, 90
+    # La historia del proyecto en un gráfico: un incidente cyber, la señal y la reacción del precio.
+    # Serie ilustrativa y fija.
+    closes = [60, 62, 61, 64, 66, 65, 58, 54, 52, 55, 58, 61, 64, 67]
+    ev, sell, buy = 4, 5, 8  # el incidente cae después de la vela 4; SELL al cierre de la 5, BUY en la 8
+    step = 26
+    x0 = W - M - 10 - (len(closes) - 1) * step
+    if x0 < right + 70:
+        raise ValueError("El gráfico del banner choca con el título")
+    lo, hi = 112, 322
+    vmin, vmax = 44, 74
     Y = lambda v: hi - (v - vmin) / (vmax - vmin) * (hi - lo)
-    prev = 50
     g = ""
+    # Línea del incidente
+    xe = x0 + ev * step + step / 2
+    g += f'<line x1="{_n(xe)}" x2="{_n(xe)}" y1="{lo - 18}" y2="{hi + 18}" stroke="{C["rojo"]}" stroke-width="1.25" stroke-dasharray="4 4"/>'
+    g += T("INCIDENTE CYBER", xe - 8, lo - 8, SANS_B, 10, C["rojo"], "end", ls=1.2)
+    prev = 59
     for i, c in enumerate(closes):
-        if x0 + i * step > W - M - 10:
-            break
         x = x0 + i * step
         o = prev
-        top, bot = max(o, c) + 3 + (i % 3), min(o, c) - 3 - (i % 2) * 2
-        last = i == len(closes) - 1 or x0 + (i + 1) * step > W - M - 10
-        col = C["rojo"] if last else C["tinta"]
-        op = 1 if last else 0.82
-        g += f'<line x1="{x}" x2="{x}" y1="{_n(Y(top))}" y2="{_n(Y(bot))}" stroke="{col}" stroke-opacity="{op}" stroke-width="1.5"/>'
+        top, bot = max(o, c) + 1.6 + (i % 3) * 0.6, min(o, c) - 1.6 - (i % 2) * 0.8
+        g += f'<line x1="{x}" x2="{x}" y1="{_n(Y(top))}" y2="{_n(Y(bot))}" stroke="{C["tinta"]}" stroke-opacity="0.85" stroke-width="1.5"/>'
         yb, ye = Y(max(o, c)), Y(min(o, c))
         if c >= o:
-            g += rect(x - 6, yb, 12, max(ye - yb, 2), C["hueso"], col, 1.5, rx=1.5)
+            g += rect(x - 6, yb, 12, max(ye - yb, 2), C["hueso"], C["tinta"], 1.5, rx=1.5)
         else:
-            g += rect(x - 6, yb, 12, max(ye - yb, 2), col, None, rx=1.5, op=op)
+            g += rect(x - 6, yb, 12, max(ye - yb, 2), C["tinta"], None, rx=1.5, op=0.85)
         prev = c
-    g += f'<line x1="{x0 - 16}" x2="{W - M}" y1="{hi + 18}" y2="{hi + 18}" stroke="{C["linea"]}" stroke-width="1.25"/>'
+    # Señales
+    def marca(i, kind):
+        x = x0 + i * step
+        c = closes[i]
+        o = closes[i - 1]
+        if kind == "SELL":
+            y = Y(max(o, c) + 4) - 4
+            tri = f"M{_n(x - 7)} {_n(y - 12)}H{_n(x + 7)}L{_n(x)} {_n(y)}Z"
+            lab_y = y - 20
+        else:
+            y = Y(min(o, c) - 4) + 4
+            tri = f"M{_n(x - 7)} {_n(y + 12)}H{_n(x + 7)}L{_n(x)} {_n(y)}Z"
+            lab_y = y + 30
+        s = f'<path d="{tri}" fill="{C["rojo"]}"/>'
+        s += T(kind, x - 7, lab_y, SANS_B, 11, C["rojo"], ls=1.2)
+        return s
+    g += marca(sell, "SELL") + marca(buy, "BUY")
+    g += f'<line x1="{x0 - 16}" x2="{W - M}" y1="{hi + 30}" y2="{hi + 30}" stroke="{C["linea"]}" stroke-width="1.25"/>'
+    g += T("serie ilustrativa", W - M, hi + 50, SANS, 11, C["gris"], "end")
     return doc(h, b + g, "Hoja de ruta del TIF: señales de inversión con ML, NLP y eventos de ciberseguridad")
 
 
@@ -296,10 +328,10 @@ def roadmap():
     for f, x in zip(FASES, xs):
         e = f["estado"]
         if e == "Completado":
-            node = f'<circle cx="{x}" cy="{ly}" r="22" fill="{C["rojo"]}"/>'
+            node = f'<circle cx="{x}" cy="{ly}" r="22" fill="{C["rojo_fill"]}"/>'
             numc = C["blanco"]
         elif e == "En curso":
-            node = f'<circle cx="{x}" cy="{ly}" r="22" fill="{C["blanco"]}" stroke="{C["rojo"]}" stroke-width="3"/>'
+            node = f'<circle cx="{x}" cy="{ly}" r="22" fill="{C["papel"]}" stroke="{C["rojo"]}" stroke-width="3"/>'
             numc = C["rojo"]
         else:
             node = f'<circle cx="{x}" cy="{ly}" r="22" fill="{C["hueso"]}" stroke="{C["linea"]}" stroke-width="2"/>'
@@ -326,12 +358,18 @@ def roadmap():
 
 
 # ---------------------------------------------------------------- flujo del sistema
-def card(x, y, w, h, title, body, accent=False, tsize=15):
-    if accent:
-        s = rect(x, y, w, h, C["rojo"], C["rojo"], 1.25)
+def card(x, y, w, h, title, body, accent=False, tsize=15, destacar=None):
+    if destacar:
+        s = rect(x, y, w, h, C["papel"], C["rojo"], 2)
+        tc, bc = C["tinta"], C["gris"]
+        tw = SANS_B.width(destacar, 10, 1.2) + 20
+        s += rect(x + w - tw - 14, y - 10, tw, 20, C["rojo_fill"], None, rx=10)
+        s += T(destacar, x + w - tw - 4, y + 4, SANS_B, 10, C["blanco"], ls=1.2)
+    elif accent:
+        s = rect(x, y, w, h, C["rojo_fill"], C["rojo_fill"], 1.25)
         tc, bc = C["blanco"], C["blanco"]
     else:
-        s = rect(x, y, w, h, C["blanco"], C["linea"], 1.25)
+        s = rect(x, y, w, h, C["papel"], C["linea"], 1.25)
         tc, bc = C["tinta"], C["gris"]
     t, ty = TL(title, x + 18, y + 30, SANS_B, tsize, tc, 20, w - 36)
     s += t
@@ -359,7 +397,7 @@ def flujo():
                ("Eventos de ciberseguridad", "VCDB y World Monitor")]
     for i, (t, d) in enumerate(fuentes):
         y = r1 + i * (sh + sg)
-        b += card(cx[0], y, cw, sh, t, d, tsize=14)
+        b += card(cx[0], y, cw, sh, t, d, tsize=14, destacar="DIFERENCIAL" if "ciber" in t else None)
         b += line(f"M{_n(cx[0] + cw)} {_n(y + sh / 2)}H{_n(cx[1] - 4)}")
     b += card(cx[1], r1, cw, r1h, "Ingesta y alineación temporal",
               "Parquet versionado. Cada dato entra con la fecha en que se conoció, para no usar información futura.")
@@ -419,7 +457,7 @@ def estudio():
     ]
     for i, ((t, d), x) in enumerate(zip(pasos, bx)):
         acc = i == 1
-        b += rect(x, y0, bw, bh, C["rosado"] if acc else C["blanco"], C["rojo"] if acc else C["linea"], 2 if acc else 1.25)
+        b += rect(x, y0, bw, bh, C["rosado"] if acc else C["papel"], C["rojo"] if acc else C["linea"], 2 if acc else 1.25)
         b += T(str(i + 1), x + 20, y0 + 58, SERIF, 46, C["rojo"])
         tt, ty = TL(t, x + 20, y0 + 96, SANS_B, 16, C["tinta"], 21, bw - 40)
         b += tt
@@ -442,7 +480,7 @@ def estudio():
     cy = fy + 16
     for c in chips:
         w = SANS.width(c, 14) + 32
-        b += rect(cxp, cy, w, 36, C["blanco"], C["linea"], 1.25, rx=18)
+        b += rect(cxp, cy, w, 36, C["papel"], C["linea"], 1.25, rx=18)
         b += T(c, cxp + 16, cy + 23, SANS, 14, C["tinta"])
         cxp += w + 12
     if cxp - 12 > W - M:
@@ -472,7 +510,7 @@ def proyecto():
               ("Evaluación", "Fase 4"), ("Despliegue", "Fases 5 y 6")]
     b += T("CICLO CRISP-DM  ·  CADA ETAPA CON SU FASE DE LA HOJA DE RUTA", M, y0 - 14, SANS_B, 12, C["gris"], ls=1.4)
     for i, ((t, fase), x) in enumerate(zip(etapas, bx)):
-        b += rect(x, y0 + 8, bw, bh, C["blanco"], C["linea"], 1.25)
+        b += rect(x, y0 + 8, bw, bh, C["papel"], C["linea"], 1.25)
         b += T(f"0{i + 1}", x + 16, y0 + 36, SANS_B, 12, C["rojo"], ls=1.2)
         tt, _ = TL(t, x + 16, y0 + 68, SERIF, 21, C["tinta"], 25, bw - 32)
         b += tt
@@ -517,7 +555,7 @@ def cabecera(f):
         if g["estado"] == "Completado":
             b += f'<circle cx="{cx}" cy="176" r="6" fill="{C["rojo"]}"/>'
         elif g["estado"] == "En curso":
-            b += f'<circle cx="{cx}" cy="176" r="5.5" fill="{C["blanco"]}" stroke="{C["rojo"]}" stroke-width="2"/>'
+            b += f'<circle cx="{cx}" cy="176" r="5.5" fill="{C["papel"]}" stroke="{C["rojo"]}" stroke-width="2"/>'
         else:
             b += f'<circle cx="{cx}" cy="176" r="5.5" fill="none" stroke="{C["linea"]}" stroke-width="2"/>'
         if g is f:
@@ -525,17 +563,26 @@ def cabecera(f):
     return doc(h, b, f"Fase {num}: {f['nombre']}")
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
+def generar(sufijo=""):
     piezas = {
-        "banner.svg": banner(),
-        "hoja-de-ruta.svg": roadmap(),
-        "flujo-sistema.svg": flujo(),
-        "metodologia-estudio.svg": estudio(),
-        "metodologia-proyecto.svg": proyecto(),
+        f"banner{sufijo}.svg": banner(),
+        f"hoja-de-ruta{sufijo}.svg": roadmap(),
+        f"flujo-sistema{sufijo}.svg": flujo(),
+        f"metodologia-estudio{sufijo}.svg": estudio(),
+        f"metodologia-proyecto{sufijo}.svg": proyecto(),
     }
     for f in FASES:
-        piezas[f"fase-0{f['n']}.svg"] = cabecera(f)
+        piezas[f"fase-0{f['n']}{sufijo}.svg"] = cabecera(f)
+    return piezas
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    tema("claro")
+    piezas = generar()
+    tema("oscuro")
+    piezas.update(generar("-oscuro"))
+    tema("claro")
     for name, svg in piezas.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
             fh.write(svg)

@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="../../assets/img/fase-05.svg" alt="Fase 05: Copiloto, plataforma y defensa" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fase-05-oscuro.svg">
+    <img src="../../assets/img/fase-05.svg" alt="Fase 05: Copiloto, plataforma y defensa" width="100%">
+  </picture>
 </p>
 
 [← Fase 4](../04-senales-y-validacion/) · [Inicio](../../README.md) · [Fase 6 →](../06-paper-trading-y-producto/)

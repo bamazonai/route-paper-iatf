@@ -1,5 +1,16 @@
 <p align="center">
-  <img src="assets/img/banner.svg" alt="Hoja de ruta del TIF: señales de inversión con ML, NLP y eventos de ciberseguridad" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/banner-oscuro.svg">
+    <img src="assets/img/banner.svg" alt="Hoja de ruta del TIF: señales de inversión con ML, NLP y eventos de ciberseguridad" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="#la-hoja-de-ruta">Hoja de ruta</a> ·
+  <a href="#cómo-lo-vamos-a-lograr">Cómo funciona</a> ·
+  <a href="#metodología-de-trabajo">Metodología</a> ·
+  <a href="#dependencias-y-riesgos-principales">Riesgos</a> ·
+  <a href="docs/glosario.md">Glosario</a>
 </p>
 
 Hoja de ruta del Trabajo Final de la **Carrera de Especialización en Inteligencia Artificial (CEIA, FIUBA)**. El proyecto construye un sistema de soporte a la decisión que genera señales de inversión (BUY, SELL o HOLD) con datos de mercado, noticias financieras y eventos de ciberseguridad, y las valida con rigor temporal antes de que una persona las use.
@@ -25,7 +36,10 @@ Desarrollar y validar un sistema que genere señales de inversión combinando ma
 ## La hoja de ruta
 
 <p align="center">
-  <img src="assets/img/hoja-de-ruta.svg" alt="Hoja de ruta en seis fases" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/hoja-de-ruta-oscuro.svg">
+    <img src="assets/img/hoja-de-ruta.svg" alt="Hoja de ruta en seis fases" width="100%">
+  </picture>
 </p>
 
 | Fase | Período | Objetivo principal | Estado |
@@ -44,7 +58,10 @@ Cada carpeta de fase explica qué se hace, por qué, con qué método, qué se e
 ## Cómo lo vamos a lograr
 
 <p align="center">
-  <img src="assets/img/flujo-sistema.svg" alt="Flujo del sistema de señales" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/flujo-sistema-oscuro.svg">
+    <img src="assets/img/flujo-sistema.svg" alt="Flujo del sistema de señales" width="100%">
+  </picture>
 </p>
 
 El sistema sigue ocho pasos, de la fuente de datos a la persona que decide. Cinco principios guían cada decisión técnica:
@@ -60,7 +77,10 @@ El sistema sigue ocho pasos, de la fuente de datos a la persona que decide. Cinc
 ## Metodología de trabajo
 
 <p align="center">
-  <img src="assets/img/metodologia-proyecto.svg" alt="Metodología del proyecto" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/metodologia-proyecto-oscuro.svg">
+    <img src="assets/img/metodologia-proyecto.svg" alt="Metodología del proyecto" width="100%">
+  </picture>
 </p>
 
 El proyecto combina tres marcos que se complementan:
@@ -76,7 +96,10 @@ El detalle está en [docs/metodologia-proyecto.md](docs/metodologia-proyecto.md)
 ## Metodología de estudio
 
 <p align="center">
-  <img src="assets/img/metodologia-estudio.svg" alt="Metodología de estudio" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/img/metodologia-estudio-oscuro.svg">
+    <img src="assets/img/metodologia-estudio.svg" alt="Metodología de estudio" width="100%">
+  </picture>
 </p>
 
 La mayor brecha del proyecto es de dominio: mercados, mecánica de trading y validación temporal de modelos. La ciberseguridad, la nube y el machine learning general ya están cubiertos por la experiencia profesional y la cursada. Para cerrar esa brecha, cada tema nuevo pasa por un ciclo de cinco pasos, con una regla: **primero el concepto, después el código**.
@@ -119,13 +142,13 @@ route-paper-iatf/
 │   ├── metodologia-estudio.md    # ciclo de estudio y Gemini Notebook
 │   └── glosario.md               # términos de mercado y validación
 ├── assets/
-│   ├── img/                      # banner y diagramas (SVG)
+│   ├── img/                      # banner y diagramas (SVG, versión clara y -oscuro)
 │   └── fonts/                    # DM Serif Display e Instrument Sans (OFL)
 └── tools/
     └── build_assets.py           # regenera las imágenes
 ```
 
-Para cambiar el estado de una fase o una fecha en los diagramas, se edita la lista `FASES` en `tools/build_assets.py` y se corre:
+Cada imagen tiene una versión clara y una oscura (`-oscuro.svg`); GitHub muestra la que corresponde al tema de quien lee. Para cambiar el estado de una fase o una fecha, se edita la lista `FASES` en `tools/build_assets.py` y se corre el script, que regenera las dos versiones:
 
 ```bash
 pip install fonttools uharfbuzz
