@@ -536,6 +536,58 @@ def proyecto():
     return doc(h, b, "Metodología del proyecto")
 
 
+# ---------------------------------------------------------------- hoja de ruta del curso
+PASOS_CURSO = [
+    # (sprint, título, cuerpo)
+    (1, "Definir el problema", "Un párrafo: los bancos no tienen cómo ofrecer asesoría de inversión automatizada sobre las billeteras de sus clientes."),
+    (1, "Estudio de viabilidad", "Dos o tres robo-advisors reales y las cinco preguntas de la cátedra. Ubicar el diferencial: eventos cyber."),
+    (2, "Consulta legal", "Qué regula ofrecer señales y conectarse a billeteras, antes de escribir código."),
+    (2, "Arquitectura segura", "El modelo propone y un motor de políticas determinista valida límites, lista blanca y botón de corte."),
+    (3, "Motor de señales", "Reusar el pipeline del TIF: FinBERT, eventos cyber, XGBoost y Kelly fraccional. BUY, SELL o HOLD con probabilidad calibrada."),
+    (3, "Conexión con billeteras", "Una billetera en entorno de pruebas, con consentimiento y permisos acotados. Sin fondos reales."),
+    (4, "Sitio web mínimo", "Perfil de riesgo, señal explicada por el copiloto y aprobación de la persona. Prototipo con Antigravity."),
+    (4, "Validación y propuesta a bancos", "Validación temporal del TIF, pruebas en ciclos cortos y propuesta de valor, riesgos y costo."),
+]
+SPRINTS_CURSO = {1: "SPRINT 1  ·  SEMANAS 1–2", 2: "SPRINT 2  ·  SEMANAS 3–4",
+                 3: "SPRINT 3  ·  SEMANAS 5–6", 4: "SPRINT 4  ·  SEMANAS 7–8"}
+
+
+def curso():
+    b = heading("Del TIF a un robo-advisor para bancos, en ocho pasos",
+                "Hoja de ruta del curso IA aplicado a FinTech  ·  cuatro sprints de dos semanas (estimado)")
+    gap, n = 24, 4
+    cw = (W - 2 * M - (n - 1) * gap) / n
+    cx = [M + i * (cw + gap) for i in range(n)]
+    ctitle, cbody = 15, 13
+
+    def alto(t, d):
+        nt = len(wrap(t, SANS_B, ctitle, cw - 36))
+        nb = len(wrap(d, SANS, cbody, cw - 36))
+        return 24 + nt * 20 + 6 + nb * 18 + 22
+
+    h_card = max(alto(t, d) for _, t, d in PASOS_CURSO)
+    y0 = 180
+    paso = 0
+    for s in range(1, 5):
+        x = cx[s - 1]
+        b += T(SPRINTS_CURSO[s], x, y0 - 18, SANS_B, 12, C["rojo"], ls=1.6)
+        b += f'<line x1="{_n(x)}" x2="{_n(x + cw)}" y1="{y0 - 6}" y2="{y0 - 6}" stroke="{C["rojo"]}" stroke-width="2"/>'
+        y = y0 + 8
+        for sp, t, d in [p for p in PASOS_CURSO if p[0] == s]:
+            paso += 1
+            ultimo = paso == len(PASOS_CURSO)
+            b += card(x, y, cw, h_card, f"{paso} · {t}", d, accent=ultimo, tsize=ctitle)
+            y += h_card + 16
+    fin = y0 + 8 + 2 * (h_card + 16) + 12
+    # Fuera de alcance
+    b += rect(M, fin, W - 2 * M, 60, "none", C["gris"], 1.25, dash="6 5")
+    b += T("FUERA DEL ALCANCE", M + 18, fin + 25, SANS_B, 11, C["gris"], ls=1.4)
+    txt = "Dinero real, trading de alta frecuencia y licencias propias. La persona siempre decide."
+    fits(txt, SANS, 13, W - 2 * M - 36)
+    b += T(txt, M + 18, fin + 45, SANS, 13, C["tinta"])
+    return doc(fin + 60 + 40, b, "Hoja de ruta del curso en ocho pasos y cuatro sprints")
+
+
 # ---------------------------------------------------------------- cabeceras de fase
 def cabecera(f):
     h = 232
@@ -570,6 +622,7 @@ def generar(sufijo=""):
         f"flujo-sistema{sufijo}.svg": flujo(),
         f"metodologia-estudio{sufijo}.svg": estudio(),
         f"metodologia-proyecto{sufijo}.svg": proyecto(),
+        f"hoja-de-ruta-curso{sufijo}.svg": curso(),
     }
     for f in FASES:
         piezas[f"fase-0{f['n']}{sufijo}.svg"] = cabecera(f)
