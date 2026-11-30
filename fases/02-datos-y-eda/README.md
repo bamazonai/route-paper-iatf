@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="../../assets/img/fase-02.svg" alt="Fase 02: Datos y análisis exploratorio" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fase-02-oscuro.svg">
+    <img src="../../assets/img/fase-02.svg" alt="Fase 02: Datos y análisis exploratorio" width="100%">
+  </picture>
 </p>
 
 [← Fase 1](../01-fundamentos/) · [Inicio](../../README.md) · [Fase 3 →](../03-features-y-modelado/)

@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="../../assets/img/fase-06.svg" alt="Fase 06: Paper trading y producto" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fase-06-oscuro.svg">
+    <img src="../../assets/img/fase-06.svg" alt="Fase 06: Paper trading y producto" width="100%">
+  </picture>
 </p>
 
 [← Fase 5](../05-copiloto-plataforma-y-defensa/) · [Inicio](../../README.md)

@@ -3,7 +3,10 @@
 [← Volver al inicio](../README.md)
 
 <p align="center">
-  <img src="../assets/img/metodologia-proyecto.svg" alt="Metodología del proyecto" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/metodologia-proyecto-oscuro.svg">
+    <img src="../assets/img/metodologia-proyecto.svg" alt="Metodología del proyecto" width="100%">
+  </picture>
 </p>
 
 El proyecto usa tres marcos a la vez, cada uno para una pregunta distinta:

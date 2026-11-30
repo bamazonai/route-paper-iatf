@@ -3,7 +3,10 @@
 [← Volver al inicio](../README.md)
 
 <p align="center">
-  <img src="../assets/img/metodologia-estudio.svg" alt="Metodología de estudio" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/img/metodologia-estudio-oscuro.svg">
+    <img src="../assets/img/metodologia-estudio.svg" alt="Metodología de estudio" width="100%">
+  </picture>
 </p>
 
 ## Punto de partida

@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="../../assets/img/fase-04.svg" alt="Fase 04: Señales y validación temporal" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fase-04-oscuro.svg">
+    <img src="../../assets/img/fase-04.svg" alt="Fase 04: Señales y validación temporal" width="100%">
+  </picture>
 </p>
 
 [← Fase 3](../03-features-y-modelado/) · [Inicio](../../README.md) · [Fase 5 →](../05-copiloto-plataforma-y-defensa/)

@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="../../assets/img/fase-01.svg" alt="Fase 01: Fundamentos del emprendimiento" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/fase-01-oscuro.svg">
+    <img src="../../assets/img/fase-01.svg" alt="Fase 01: Fundamentos del emprendimiento" width="100%">
+  </picture>
 </p>
 
 [← Inicio](../../README.md) · [Fase 2 →](../02-datos-y-eda/)
