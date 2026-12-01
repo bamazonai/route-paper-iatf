@@ -545,7 +545,7 @@ PASOS_CURSO = [
     (2, "Arquitectura segura", "El modelo propone; un motor de reglas aparte revisa límites, destinos y botón de corte."),
     (3, "Motor de señales", "Una señal base medida con costos, que se reemplaza por la del TIF cuando esté lista."),
     (3, "Conexión con billeteras", "Una billetera de prueba por API: leer el saldo y proponer un rebalanceo. Sin dinero real."),
-    (4, "Sitio web mínimo", "Perfil de riesgo, señal explicada y aprobación del usuario. Prototipo con Antigravity."),
+    (4, "Sitio web mínimo", "Perfil de riesgo, señal explicada y aprobación del usuario. Prototipo con Antigravity o Claude Code."),
     (4, "Validación y propuesta a bancos", "Pruebas con personas, validación temporal y propuesta con riesgos y costo."),
 ]
 SPRINTS_CURSO = {1: "SPRINT 1  ·  SEMANAS 1–2", 2: "SPRINT 2  ·  SEMANAS 3–4",

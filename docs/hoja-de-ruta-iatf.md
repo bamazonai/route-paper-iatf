@@ -56,7 +56,7 @@ El proyecto se apoya en el TIF. El motor de señales sale de ahí, y lo nuevo es
 ### Sprint 4 · Semanas 7–8
 
 - [ ] **7. Sitio web mínimo.**
-  Tres pantallas: perfil de riesgo, señal explicada por el copiloto y aprobación del usuario. El sitio se describe primero en Markdown y el prototipo se genera con Antigravity.
+  Tres pantallas: perfil de riesgo, señal explicada por el copiloto y aprobación del usuario. El sitio se describe primero en Markdown y el prototipo se genera con Antigravity o Claude Code.
   **Entregable:** demo corta de punta a punta.
 
 - [ ] **8. Validación y propuesta a bancos.**
@@ -94,4 +94,4 @@ El proyecto se apoya en el TIF. El motor de señales sale de ahí, y lo nuevo es
 
 ## Herramientas
 
-**Claude** para redactar y revisar, **Gemini Notebook** para estudiar las fuentes del curso y **Antigravity** para generar el prototipo del paso 7.
+**Claude** para redactar y revisar, **Gemini Notebook** para estudiar las fuentes del curso y **Antigravity** y **Claude Code** para generar el prototipo del paso 7.
