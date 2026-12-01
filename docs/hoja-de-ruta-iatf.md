@@ -1,108 +1,97 @@
-# Hoja de ruta del curso: robo-advisor para bancos
+# Hoja de ruta: robo-advisor para bancos
 
 [← Volver al inicio](../README.md)
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../assets/img/hoja-de-ruta-curso-oscuro.svg">
-    <img src="../assets/img/hoja-de-ruta-curso.svg" alt="Hoja de ruta del curso en ocho pasos y cuatro sprints" width="100%">
+    <img src="../assets/img/hoja-de-ruta-curso.svg" alt="Hoja de ruta en ocho pasos y cuatro sprints" width="100%">
   </picture>
 </p>
 
-Versión corta de la hoja de ruta para el curso **IA aplicado a FinTech** (CEIA 25Co2026, Prof. Dr. Hernán Merlino). Parte de la línea de trabajo acordada con el profesor:
+Hoja de ruta para el curso **IA aplicado a FinTech** (CEIA). La idea de partida es un robo-advisor que se conecte con billeteras virtuales y que pueda ofrecerse a bancos.
 
-> **Robo-advisor:** levantar un sitio que se conecte con billeteras virtuales y ofrecérselo a bancos.
-
-No es un proyecto aparte. Usa como motor el sistema de señales del TIF y le suma tres piezas nuevas: la conexión con billeteras, un sitio mínimo y una propuesta para bancos. El detalle técnico de cada fase del TIF sigue en [fases/](../fases/).
+El proyecto se apoya en el TIF. El motor de señales sale de ahí, y lo nuevo es la conexión con billeteras, un sitio mínimo y una propuesta para bancos. El detalle de cada fase del TIF está en [fases/](../fases/).
 
 | | |
 |---|---|
 | **Responsable** | Byron García |
-| **Método** | Iteración rápida en cuatro sprints de dos semanas (estimado) |
-| **Formato** | Título, lista de pasos y una breve explicación por paso |
-| **Relación con el TIF** | Reusa las fases 2 a 4 y la Fase 6 (producto) |
+| **Forma de trabajo** | Cuatro sprints de dos semanas (estimado), con revisión al cierre de cada uno |
+| **Relación con el TIF** | Usa el motor de señales de las fases 2 a 4 y la parte de producto de la Fase 6 |
 
 ---
 
-## Checklist
+## Pasos
 
 ### Sprint 1 · Semanas 1–2
 
 - [ ] **1. Definir el problema.**
-  Escribir en un párrafo qué problema se resuelve: los bancos no tienen una forma segura de ofrecer asesoría de inversión automatizada sobre las billeteras de sus clientes. Definir quién es el cliente (el banco), quién es el usuario final y qué recibe (una señal explicada).
-  **Cierre:** problema validado con el profesor.
+  Describir qué se resuelve, para quién y qué gana el banco. La hipótesis de partida es que un banco podría ofrecer asesoría de inversión automatizada a los clientes que ya usan su billetera; hay que comprobar si eso es cierto. También hay que decidir sobre qué activos se dan las señales, porque el TIF trabaja con SPY y una billetera suele tener saldo en moneda local, fondos o cripto.
+  **Entregable:** problema, usuario y activos definidos en una página.
 
 - [ ] **2. Estudio de viabilidad.**
-  Revisar dos o tres robo-advisors existentes y responder, para cada uno, las cinco preguntas de la cátedra: qué datos usan, qué volumen necesitan, qué familia de algoritmos aplican, qué habilidades requiere el equipo y qué problemas encontraron. Ubicar el diferencial: los eventos de ciberseguridad como señal.
-  **Cierre:** tabla comparativa y diferencial declarado.
+  Revisar dos o tres robo-advisors que ya existen y, para cada uno, anotar qué datos usan, cuánto volumen necesitan, qué tipo de algoritmos aplican, qué conocimientos pide el equipo y qué problemas tuvieron. Con eso se ve si el diferencial que propone el TIF, usar eventos de ciberseguridad como señal, tiene lugar.
+  **Entregable:** tabla comparativa y diferencial justificado.
 
 ### Sprint 2 · Semanas 3–4
 
 - [ ] **3. Consulta legal.**
-  Antes de escribir código, verificar con un abogado qué regula ofrecer señales de inversión y conectarse a billeteras en el país objetivo. El curso trabaja con el marco argentino (BCRA, CNV y Open Finance). El sistema se posiciona como soporte a la decisión.
-  **Cierre:** lista de requisitos legales y qué bloquea o no el proyecto.
+  Antes de programar, confirmar con alguien del área legal qué se necesita para dar señales de inversión y para conectarse a billeteras. Como referencia se toma el marco argentino (BCRA, CNV y Open Finance). El sistema se presenta como apoyo a la decisión: la persona aprueba cada movimiento.
+  **Entregable:** lista de requisitos legales, con lo que bloquea el proyecto y lo que no.
 
 - [ ] **4. Arquitectura segura.**
-  Separar el plano probabilístico (el modelo y el copiloto) del plano determinista (un motor de políticas que valida límites de monto, lista blanca de destinos y un botón de corte). El usuario firma el mandato; el modelo nunca mueve valor por sí solo. Seguridad desde el diseño, no como parche.
-  **Cierre:** diagrama de capas y primeras decisiones de arquitectura por escrito.
+  El modelo y el copiloto solo proponen. Un motor de reglas aparte revisa los límites de monto, los destinos permitidos y un botón de corte antes de ejecutar algo, y ese motor no depende del modelo. La persona firma qué permisos le da al sistema.
+  **Entregable:** diagrama de capas y las primeras decisiones de arquitectura por escrito.
 
 ### Sprint 3 · Semanas 5–6
 
 - [ ] **5. Motor de señales.**
-  Reusar el pipeline del TIF: sentimiento con FinBERT, eventos de ciberseguridad, XGBoost y Kelly fraccional. La salida es BUY, SELL o HOLD con probabilidad calibrada. Es rebalanceo y soporte a la decisión, no trading de alta frecuencia.
-  **Cierre:** señal reproducible sobre los datos de [Fase 2](../fases/02-datos-y-eda/) y [Fase 3](../fases/03-features-y-modelado/).
+  El pipeline completo del TIF (sentimiento con FinBERT, eventos de ciberseguridad y XGBoost) todavía está en construcción. Por eso el curso arranca con una señal base que dé BUY, SELL o HOLD, y se mide con costos de transacción. A medida que avancen las fases 3 y 4 del TIF, esa señal se reemplaza por la del modelo.
+  **Entregable:** señal base reproducible, con su resultado después de costos.
 
 - [ ] **6. Conexión con billeteras.**
-  Conectar una billetera en entorno de pruebas mediante APIs con consentimiento explícito y permisos acotados (OAuth 2.0 y FAPI, el esquema de Open Finance). Leer saldo y proponer un rebalanceo. Sin fondos reales.
-  **Cierre:** una billetera de prueba conectada y una propuesta de rebalanceo visible.
+  Conectar una billetera de prueba por API, con consentimiento del usuario y permisos acotados (OAuth 2.0 y FAPI, como en Open Finance). Leer el saldo y proponer un rebalanceo. No se usa dinero real.
+  **Entregable:** una billetera de prueba conectada que muestra una propuesta de rebalanceo.
 
 ### Sprint 4 · Semanas 7–8
 
 - [ ] **7. Sitio web mínimo.**
-  Un sitio con tres pantallas: perfil de riesgo, señal explicada por el copiloto y aprobación de la persona. Se parte de una especificación en Markdown y se genera el prototipo con Antigravity, citando las herramientas usadas.
-  **Cierre:** demo corta de punta a punta.
+  Tres pantallas: perfil de riesgo, señal explicada por el copiloto y aprobación del usuario. El sitio se describe primero en Markdown y el prototipo se genera con Antigravity.
+  **Entregable:** demo corta de punta a punta.
 
 - [ ] **8. Validación y propuesta a bancos.**
-  Aplicar la validación temporal del TIF ([Fase 4](../fases/04-senales-y-validacion/)), probar el sitio con usuarios en ciclos cortos y redactar una propuesta de valor, riesgos y costo para un banco, con la revisión legal del paso 3.
-  **Cierre:** documento de propuesta y backtest reproducible.
+  Probar el sitio con algunas personas en ciclos cortos, medir la señal con validación temporal y escribir una propuesta para un banco: qué ofrece, qué riesgos tiene y cuánto costaría. La propuesta incluye lo que salió de la consulta legal.
+  **Entregable:** propuesta escrita y resultados reproducibles.
 
 ---
 
-## Cómo se relaciona con el TIF
+## Relación con el TIF
 
-| Paso del curso | Qué reusa del TIF | Qué es nuevo |
+| Paso | Qué toma del TIF | Qué agrega |
 |---|---|---|
-| 1 y 2 | [Fase 1](../fases/01-fundamentos/): alcance y estado del arte | Foco en bancos como cliente |
-| 3 | Consulta legal de la [Fase 6](../fases/06-paper-trading-y-producto/) | Marco regulatorio de billeteras y Open Finance |
-| 4 | Principio de human in the loop | Motor de políticas y mandatos firmados |
-| 5 | Fases [2](../fases/02-datos-y-eda/), [3](../fases/03-features-y-modelado/) y [4](../fases/04-senales-y-validacion/) | Nada: se reusa tal cual |
+| 1 y 2 | Alcance y estado del arte de la [Fase 1](../fases/01-fundamentos/) | Los bancos como cliente |
+| 3 | Consulta legal prevista en la [Fase 6](../fases/06-paper-trading-y-producto/) | Regulación de billeteras y Open Finance |
+| 4 | La persona decide en cada paso | Motor de reglas y permisos firmados |
+| 5 | Datos y modelos de las fases [2](../fases/02-datos-y-eda/), [3](../fases/03-features-y-modelado/) y [4](../fases/04-senales-y-validacion/) | Señal base mientras el modelo se termina |
 | 6 y 7 | Copiloto de la [Fase 5](../fases/05-copiloto-plataforma-y-defensa/) | Billetera de prueba y sitio |
-| 8 | Backtest y validación purgada | Propuesta comercial para bancos |
+| 8 | Validación temporal con purga | Propuesta para bancos |
 
-**Fuera del alcance:** mover dinero real, trading de alta frecuencia y licencias propias. Un ciclo de decisión agéntico tarda unos segundos, y la verificación intermedia es lo que lo hace seguro; por eso el producto es de rebalanceo y no de velocidad.
-
----
-
-## Riesgos principales
-
-| Riesgo | Mitigación |
-|---|---|
-| Requisitos regulatorios para ofrecer señales o conectarse a billeteras. | Consulta legal en el paso 3, antes de construir. |
-| El modelo propone algo fuera de los límites del usuario. | Motor de políticas determinista independiente del modelo y botón de corte. |
-| Abrir un segundo frente junto al TIF y quedarse sin tiempo. | El motor de señales se reusa; billetera y sitio son mínimos y de prueba. |
-| Inyección de instrucciones en datos de terceros (noticias, referencias). | Los textos externos se tratan como datos no confiables y no llegan a las herramientas de escritura. |
+**Queda afuera:** mover dinero real, operar en alta frecuencia y tramitar licencias propias. Un agente tarda unos segundos en decidir y cada propuesta pasa por controles, así que el producto sirve para rebalancear una cartera y no para competir en velocidad.
 
 ---
 
-## Herramientas utilizadas
+## Riesgos
 
-Por indicación de la cátedra, todo trabajo cita las herramientas empleadas: **Claude** (asistente de redacción y revisión), **Gemini Notebook** (estudio sobre las fuentes de la cátedra) y **Antigravity** (generación del prototipo, previsto en el paso 7).
-
-## Base en la cursada
-
-| Clase | Qué se toma |
+| Riesgo | Cómo se mitiga |
 |---|---|
-| 1/8 | Definir el problema por escrito, estudio de viabilidad con cinco preguntas, seguridad desde el diseño y citar las herramientas. |
-| 4/8 | Ciclo de decisión agéntico de unos segundos (sin alta frecuencia), guardas y límites de gasto deterministas, rebalanceo de portafolio. |
-| 5/8 | Forma de la hoja de ruta (título y lista de pasos), metodología ágil y consulta legal antes de programar. Open Finance y APIs con consentimiento. |
-| 6/8 | Sentimiento financiero con modelos livianos como FinBERT y método de especificación en Markdown para generar la aplicación con agentes de código. |
+| La regulación exige requisitos que el proyecto no puede cumplir. | La consulta legal va en el paso 3, antes de construir. |
+| El modelo propone algo fuera de los límites que fijó el usuario. | El motor de reglas revisa cada propuesta y existe un botón de corte. |
+| La señal del TIF no está lista a tiempo. | El curso trabaja con la señal base del paso 5. |
+| No alcanza el tiempo para llevar este proyecto y el TIF a la vez. | La billetera y el sitio son mínimos y de prueba; el trabajo de fondo es el del TIF. |
+| Texto de terceros (noticias, referencias de pagos) con instrucciones escondidas. | Ese texto se trata como dato y nunca llega a las herramientas que ejecutan acciones. |
+
+---
+
+## Herramientas
+
+**Claude** para redactar y revisar, **Gemini Notebook** para estudiar las fuentes del curso y **Antigravity** para generar el prototipo del paso 7.

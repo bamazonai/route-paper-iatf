@@ -539,14 +539,14 @@ def proyecto():
 # ---------------------------------------------------------------- hoja de ruta del curso
 PASOS_CURSO = [
     # (sprint, título, cuerpo)
-    (1, "Definir el problema", "Un párrafo: los bancos no tienen cómo ofrecer asesoría de inversión automatizada sobre las billeteras de sus clientes."),
-    (1, "Estudio de viabilidad", "Dos o tres robo-advisors reales y las cinco preguntas de la cátedra. Ubicar el diferencial: eventos cyber."),
-    (2, "Consulta legal", "Qué regula ofrecer señales y conectarse a billeteras, antes de escribir código."),
-    (2, "Arquitectura segura", "El modelo propone y un motor de políticas determinista valida límites, lista blanca y botón de corte."),
-    (3, "Motor de señales", "Reusar el pipeline del TIF: FinBERT, eventos cyber, XGBoost y Kelly fraccional. BUY, SELL o HOLD con probabilidad calibrada."),
-    (3, "Conexión con billeteras", "Una billetera en entorno de pruebas, con consentimiento y permisos acotados. Sin fondos reales."),
-    (4, "Sitio web mínimo", "Perfil de riesgo, señal explicada por el copiloto y aprobación de la persona. Prototipo con Antigravity."),
-    (4, "Validación y propuesta a bancos", "Validación temporal del TIF, pruebas en ciclos cortos y propuesta de valor, riesgos y costo."),
+    (1, "Definir el problema", "Qué se resuelve, para quién y qué gana el banco. Decidir también sobre qué activos se dan las señales."),
+    (1, "Estudio de viabilidad", "Comparar dos o tres robo-advisors existentes y justificar el diferencial: eventos de ciberseguridad."),
+    (2, "Consulta legal", "Qué se necesita para dar señales y conectarse a billeteras, antes de programar."),
+    (2, "Arquitectura segura", "El modelo propone; un motor de reglas aparte revisa límites, destinos y botón de corte."),
+    (3, "Motor de señales", "Una señal base medida con costos, que se reemplaza por la del TIF cuando esté lista."),
+    (3, "Conexión con billeteras", "Una billetera de prueba por API: leer el saldo y proponer un rebalanceo. Sin dinero real."),
+    (4, "Sitio web mínimo", "Perfil de riesgo, señal explicada y aprobación del usuario. Prototipo con Antigravity."),
+    (4, "Validación y propuesta a bancos", "Pruebas con personas, validación temporal y propuesta con riesgos y costo."),
 ]
 SPRINTS_CURSO = {1: "SPRINT 1  ·  SEMANAS 1–2", 2: "SPRINT 2  ·  SEMANAS 3–4",
                  3: "SPRINT 3  ·  SEMANAS 5–6", 4: "SPRINT 4  ·  SEMANAS 7–8"}
@@ -554,7 +554,7 @@ SPRINTS_CURSO = {1: "SPRINT 1  ·  SEMANAS 1–2", 2: "SPRINT 2  ·  SEMANAS 3�
 
 def curso():
     b = heading("Del TIF a un robo-advisor para bancos, en ocho pasos",
-                "Hoja de ruta del curso IA aplicado a FinTech  ·  cuatro sprints de dos semanas (estimado)")
+                "IA aplicado a FinTech  ·  cuatro sprints de dos semanas (estimado)")
     gap, n = 24, 4
     cw = (W - 2 * M - (n - 1) * gap) / n
     cx = [M + i * (cw + gap) for i in range(n)]
@@ -582,7 +582,7 @@ def curso():
     # Fuera de alcance
     b += rect(M, fin, W - 2 * M, 60, "none", C["gris"], 1.25, dash="6 5")
     b += T("FUERA DEL ALCANCE", M + 18, fin + 25, SANS_B, 11, C["gris"], ls=1.4)
-    txt = "Dinero real, trading de alta frecuencia y licencias propias. La persona siempre decide."
+    txt = "Dinero real, alta frecuencia y licencias propias. La persona aprueba cada movimiento."
     fits(txt, SANS, 13, W - 2 * M - 36)
     b += T(txt, M + 18, fin + 45, SANS, 13, C["tinta"])
     return doc(fin + 60 + 40, b, "Hoja de ruta del curso en ocho pasos y cuatro sprints")
