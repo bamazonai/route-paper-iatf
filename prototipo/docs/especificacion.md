@@ -63,9 +63,11 @@ Los umbrales (20 días, ±2%, 5 días) son arbitrarios. Cuando el modelo del TIF
 
 La billetera tiene dos activos: `EFECTIVO` e `INDICE`.
 
-- **BUY:** llevar el peso del índice al objetivo del perfil.
+- **BUY:** llevar el peso del índice al objetivo del perfil, si está por debajo.
 - **HOLD:** no proponer movimiento.
-- **SELL:** llevar el peso del índice a la mitad del objetivo.
+- **SELL:** llevar el peso del índice a la mitad del objetivo, si está por encima.
+
+BUY nunca propone vender y SELL nunca propone comprar.
 
 La propuesta indica el activo de origen, el de destino, el monto y la señal que la originó.
 
