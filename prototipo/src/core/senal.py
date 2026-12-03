@@ -63,7 +63,7 @@ def calcular_senal(
         tipo = NIVELES[max(NIVELES.index(base) - 1, 0)]
 
     explicacion = (
-        f"El índice {'subió' if retorno >= 0 else 'bajó'} {_pct(abs(retorno))} en los últimos {ventana} días hábiles, "
+        f"El índice {'subió' if retorno >= 0 else 'bajó'} {_pct(abs(retorno), 2)} en los últimos {ventana} días hábiles, "
         f"{'por encima' if retorno > umbral else 'por debajo' if retorno < -umbral else 'dentro'} "
         f"del umbral de ±{_pct(umbral, 0)}, así que la señal base es {base}."
     )

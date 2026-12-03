@@ -30,7 +30,7 @@ Algunas fechas que muestran casos distintos:
 |---|---|
 | `python demo.py 2024-02-05` | BUY, perfil moderado: propone mover 5.000 y el motor pide confirmación |
 | `python demo.py 2024-02-05 3 3 3` | BUY, perfil agresivo: propone 7.000 y el motor lo rechaza por superar el máximo |
-| `python demo.py 2024-03-13` | Un evento de ciberseguridad grave baja la señal de HOLD a SELL |
+| `python demo.py 2025-05-28` | El precio da BUY, pero un evento grave del día anterior la baja a HOLD; al día siguiente el índice cae 8% |
 
 ## Estructura
 

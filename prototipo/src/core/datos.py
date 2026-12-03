@@ -81,9 +81,11 @@ def generar(semilla: int = SEMILLA, dias: int = DIAS) -> tuple[list[Precio], lis
         precios.append(Precio(fecha, round(nivel, 2)))
 
     eventos: dict[date, Evento] = {}
-    # Cada caída viene con un evento alto ese día o el anterior.
-    for i in sorted(caidas):
-        fecha = fechas[i - rng.choice((0, 1))]
+    # Cada caída viene con un evento alto. En la mitad, el evento llega 2 o 3 días hábiles
+    # antes (aviso temprano); en el resto, el mismo día o el anterior.
+    for n, i in enumerate(sorted(caidas)):
+        adelanto = rng.choice((2, 3)) if n % 2 == 0 else rng.choice((0, 1))
+        fecha = fechas[i - adelanto]
         eventos[fecha] = Evento(fecha, "alta", rng.choice(DESCRIPCIONES["alta"]))
     # Ruido: eventos bajos y medios sin relación con el precio.
     while len(eventos) < 4 + 16:

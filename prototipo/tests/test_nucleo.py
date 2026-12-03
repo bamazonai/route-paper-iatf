@@ -45,13 +45,21 @@ def test_datos_reproducibles_con_la_misma_semilla():
     assert generar(7) != generar(8)
 
 
-def test_cada_caida_tiene_un_evento_alto_ese_dia_o_el_anterior():
+def test_cada_caida_tiene_un_evento_alto_hasta_3_dias_antes():
     precios, eventos = generar()
     altos = {e.fecha for e in eventos if e.severidad == "alta"}
     caidas = [i for i in range(1, len(precios)) if precios[i].precio / precios[i - 1].precio - 1 <= -0.05]
     assert len(caidas) == 4
     for i in caidas:
-        assert precios[i].fecha in altos or precios[i - 1].fecha in altos
+        assert any(precios[i - k].fecha in altos for k in range(4))
+
+
+def test_algunos_eventos_llegan_antes_de_la_caida():
+    precios, eventos = generar()
+    altos = {e.fecha for e in eventos if e.severidad == "alta"}
+    caidas = [i for i in range(1, len(precios)) if precios[i].precio / precios[i - 1].precio - 1 <= -0.05]
+    tempranos = [i for i in caidas if any(precios[i - k].fecha in altos for k in (2, 3))]
+    assert len(tempranos) == 2
 
 
 # ---------- señal ----------
@@ -110,7 +118,7 @@ def test_sell_nunca_compra_y_buy_nunca_vende():
 
 
 def test_explicacion_usa_coma_decimal():
-    assert "5,0%" in calcular_senal(serie(0.05), []).explicacion
+    assert "5,00%" in calcular_senal(serie(0.05), []).explicacion
 
 
 def test_hold_no_propone_nada():

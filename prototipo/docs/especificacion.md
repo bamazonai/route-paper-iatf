@@ -46,7 +46,7 @@ Tres preguntas, cada una con respuestas de 1 a 3: horizonte de inversión, reacc
 Se generan con una semilla fija para que el resultado siempre sea el mismo.
 
 - `data/precios.csv`: `fecha, precio`. Unos 500 días hábiles de un índice simulado con tendencia, volatilidad y algunas caídas bruscas.
-- `data/eventos_cyber.csv`: `fecha, severidad, descripcion`. Severidad `baja`, `media` o `alta`. Algunos eventos altos coinciden con caídas del precio.
+- `data/eventos_cyber.csv`: `fecha, severidad, descripcion`. Severidad `baja`, `media` o `alta`. Cada caída del precio viene con un evento alto: en la mitad de los casos llega 2 o 3 días hábiles antes, como aviso temprano, y en el resto el mismo día o el anterior.
 
 ### 3. Señal base
 
