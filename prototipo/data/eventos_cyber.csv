@@ -1,0 +1,21 @@
+fecha,severidad,descripcion
+2024-01-16,media,Exposición de credenciales en un repositorio público
+2024-01-31,baja,Aviso de parche de seguridad en un sistema de pagos
+2024-02-08,baja,Aviso de parche de seguridad en un sistema de pagos
+2024-03-11,alta,Ransomware en un banco grande del índice
+2024-04-22,baja,Aviso de parche de seguridad en un sistema de pagos
+2024-05-01,media,Exposición de credenciales en un repositorio público
+2024-05-16,alta,Vulnerabilidad crítica explotada en un software financiero
+2024-05-24,baja,Reporte de malware genérico sin impacto financiero
+2024-06-03,baja,Intento de fraude detectado y bloqueado
+2024-07-08,baja,Intento de fraude detectado y bloqueado
+2024-08-30,baja,Intento de fraude detectado y bloqueado
+2024-12-06,media,Campaña de phishing contra clientes bancarios
+2025-02-10,baja,Intento de fraude detectado y bloqueado
+2025-04-11,baja,Reporte de malware genérico sin impacto financiero
+2025-05-19,baja,Intento de fraude detectado y bloqueado
+2025-05-27,alta,Vulnerabilidad crítica explotada en un software financiero
+2025-06-25,baja,Intento de fraude detectado y bloqueado
+2025-08-11,alta,Ransomware en un banco grande del índice
+2025-08-22,baja,Intento de fraude detectado y bloqueado
+2025-11-24,media,Exposición de credenciales en un repositorio público
