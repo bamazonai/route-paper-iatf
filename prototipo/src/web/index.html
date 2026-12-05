@@ -6,9 +6,9 @@
 <title>Robo-advisor para bancos · prototipo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23D91E2B%27/%3E%3Cpath d=%27M7 22l6-7 5 4 7-9%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
-@font-face { font-family: "DM Serif Display"; src: url("/fonts/DMSerifDisplay-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Instrument Sans"; src: url("/fonts/InstrumentSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Instrument Sans"; src: url("/fonts/InstrumentSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("fonts/DMSerifDisplay-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
 /* Paleta de tools/build_assets.py (TEMAS) */
 :root {
@@ -47,7 +47,7 @@ h1 { font-size: 52px; line-height: 1.05; margin: 10px 0 10px; }
 @keyframes entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* Tarjetas */
-.tarjeta { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 24px; }
+.tarjeta { background: var(--papel); border: 1.25px solid var(--linea); border-radius: 12px; padding: 24px; }
 .tarjeta h3 { font-size: 24px; margin: 0 0 6px; }
 .nota { color: var(--gris); font-size: 14px; margin: 0; }
 .grilla { display: grid; gap: 20px; }
@@ -60,21 +60,21 @@ h1 { font-size: 52px; line-height: 1.05; margin: 10px 0 10px; }
 .opciones { display: grid; gap: 8px; }
 .opcion { all: unset; cursor: pointer; padding: 11px 14px; border: 1px solid var(--linea); border-radius: 10px; font-size: 15px; transition: border-color .15s, background .15s; }
 .opcion:hover { border-color: var(--gris); }
-.opcion[aria-pressed="true"] { border-color: var(--rojo); background: var(--rosado); }
+.opcion[aria-pressed="true"] { border-color: var(--tinta); background: var(--suave); font-weight: 600; }
 .opcion:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
 .resultado-perfil { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
 .resultado-perfil .serif { font-size: 44px; line-height: 1; }
 .barra { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--suave); min-width: 260px; flex: 1; }
 .barra span { display: block; transition: width .4s ease; }
-.barra .b-indice { background: var(--rojo-fill); }
+.barra .b-indice { background: var(--tinta); }
 .barra .b-efectivo { background: var(--linea); }
 .leyenda { display: flex; gap: 18px; font-size: 13px; color: var(--gris); margin-top: 8px; }
 .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
 /* Botones */
 .boton { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px;
-         background: var(--rojo-fill); color: var(--sobre-rojo); font-weight: 600; font-size: 15px; transition: filter .15s; }
-.boton:hover { filter: brightness(1.08); }
+         background: var(--tinta); color: var(--hueso); font-weight: 600; font-size: 15px; transition: filter .15s; }
+.boton:hover { filter: brightness(1.25); }
 .boton:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
 .boton[disabled] { cursor: not-allowed; background: var(--suave); color: var(--gris); }
 .boton.secundario { background: transparent; color: var(--tinta); border: 1px solid var(--linea); }
@@ -82,14 +82,14 @@ h1 { font-size: 52px; line-height: 1.05; margin: 10px 0 10px; }
 
 /* Señal */
 .selector { display: grid; gap: 12px; }
-.selector input[type=range] { width: 100%; accent-color: var(--rojo-fill); }
+.selector input[type=range] { width: 100%; accent-color: var(--tinta); }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { all: unset; cursor: pointer; font-size: 13px; padding: 6px 12px; border: 1px solid var(--linea); border-radius: 999px; color: var(--gris); }
 .chip:hover { color: var(--tinta); border-color: var(--gris); }
 .chip:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
 .senal-grande { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .sello { font-family: "DM Serif Display", Georgia, serif; font-size: 64px; line-height: 1; }
-.sello.BUY { color: var(--tinta); } .sello.SELL { color: var(--rojo); } .sello.HOLD { color: var(--gris); }
+.sello { color: var(--tinta); } .sello.por-evento { color: var(--rojo); }
 .tachada { font-family: "DM Serif Display", Georgia, serif; font-size: 30px; color: var(--gris); text-decoration: line-through; text-decoration-color: var(--rojo); }
 .flecha { color: var(--gris); font-size: 22px; }
 .explicacion { font-size: 17px; margin: 16px 0 0; max-width: 62ch; }
@@ -148,6 +148,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     <p class="bajada">El modelo propone, un motor de reglas revisa y la persona aprueba. Ningún movimiento se ejecuta sin pasar por las tres partes.</p>
   </header>
 
+  <div class="aviso" id="carga" hidden role="status">Cargando el motor en Python dentro del navegador. Tarda unos segundos la primera vez.</div>
+
   <nav class="pasos" role="tablist" aria-label="Pasos">
     <button class="paso" role="tab" data-ir="perfil" aria-selected="true">1 · Perfil de riesgo</button>
     <button class="paso" role="tab" data-ir="senal" aria-selected="false">2 · Señal explicada</button>
@@ -163,7 +165,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         <div class="serif" id="perfil-nombre">—</div>
         <div style="flex:1; min-width:260px">
           <div class="barra" aria-hidden="true"><span class="b-indice" id="perfil-b1"></span><span class="b-efectivo" id="perfil-b2"></span></div>
-          <div class="leyenda"><span><i style="background:var(--rojo-fill)"></i><span id="perfil-pi">—</span> en el índice</span><span><i style="background:var(--linea)"></i><span id="perfil-pe">—</span> en efectivo</span></div>
+          <div class="leyenda"><span><i style="background:var(--tinta)"></i><span id="perfil-pi">—</span> en el índice</span><span><i style="background:var(--linea)"></i><span id="perfil-pe">—</span> en efectivo</span></div>
         </div>
       </div>
       <div class="acciones"><button class="boton" data-ir="senal">Ver la señal →</button></div>
@@ -204,9 +206,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     </div>
     <div class="tarjeta" style="margin-top:20px">
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px">
-        <span class="etiqueta">Últimos 90 días hábiles y los 10 siguientes</span>
+        <span class="etiqueta">Últimos 90 días hábiles y los 10 siguientes · serie ilustrativa</span>
         <div class="leyenda" style="margin:0">
-          <span><i style="background:var(--tinta)"></i>BUY</span><span><i style="background:var(--linea)"></i>HOLD</span><span><i style="background:var(--rojo-fill)"></i>SELL</span>
+          <span><i style="background:var(--tinta)"></i>BUY</span><span><i style="background:var(--linea)"></i>HOLD</span><span><i style="background:var(--gris)"></i>SELL</span>
           <span><i style="background:var(--rojo); border-radius:50%"></i>Evento grave</span><span><i style="background:var(--gris); border-radius:50%"></i>Evento menor</span><span><i style="background:repeating-linear-gradient(90deg,var(--gris) 0 3px,transparent 3px 5px); height:2px; width:16px; vertical-align:3px"></i>Después: el modelo no lo ve</span>
         </div>
       </div>
@@ -281,10 +283,44 @@ const REGLAS = [
   "Cumple todo",
 ];
 
+/* La página funciona de dos maneras:
+   - con el servidor FastAPI (uvicorn), llamando a /api/...;
+   - publicada en GitHub Pages, corriendo el mismo código Python en el navegador con Pyodide. */
+let motor = null; // función (metodo, ruta, cuerpo) → {estado, datos}
+async function iniciarMotor() {
+  try {
+    if (location.hostname.endsWith("github.io")) throw new Error("sin servidor");
+    const r = await fetch("api/fechas");
+    if (r.ok && (r.headers.get("content-type") || "").includes("json")) {
+      motor = async (m, ruta, cuerpo) => {
+        const res = await fetch(ruta.slice(1), m === "GET" ? {} : { method: m, headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
+        return { estado: res.status, datos: await res.json() };
+      };
+      return;
+    }
+  } catch (e) { /* sin servidor: sigue con Pyodide */ }
+  $("#carga").hidden = false;
+  await new Promise((ok, mal) => { const s = document.createElement("script"); s.src = "pyodide/pyodide.js"; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+  const py = await loadPyodide({ indexURL: "pyodide/" });
+  const archivos = await (await fetch("py/manifest.json")).json();
+  for (const f of archivos) {
+    const contenido = await (await fetch("py/" + f)).text();
+    py.FS.mkdirTree("/prototipo/" + f.split("/").slice(0, -1).join("/"));
+    py.FS.writeFile("/prototipo/" + f, contenido);
+  }
+  py.runPython(`
+import sys; sys.path.insert(0, "/prototipo")
+from pathlib import Path
+from src.api import servicio
+servicio.cargar_datos(Path("/prototipo/data"))`);
+  const manejar = py.pyimport("src.api.servicio").manejar;
+  motor = async (m, ruta, cuerpo) => JSON.parse(manejar(m, ruta, cuerpo === undefined ? "" : JSON.stringify(cuerpo)));
+  $("#carga").hidden = true;
+}
+
 async function api(ruta, cuerpo) {
-  const r = await fetch(ruta, cuerpo === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) });
-  const datos = await r.json();
-  if (!r.ok) throw new Error(datos.detail || "Error");
+  const { estado, datos } = await motor(cuerpo === undefined ? "GET" : "POST", ruta, cuerpo);
+  if (estado >= 400) throw new Error(datos.detail || "Error");
   return datos;
 }
 
@@ -356,8 +392,8 @@ async function mostrarSenal() {
   const [s, h] = await Promise.all([api(`/api/senal?fecha=${fecha}`), api(`/api/historial?fecha=${fecha}&dias=90&despues=10`)]);
   const ajustada = s.tipo !== s.tipo_sin_ajuste;
   $("#senal-sello").innerHTML = ajustada
-    ? `<span class="tachada">${s.tipo_sin_ajuste}</span><span class="flecha">→</span><span class="sello ${s.tipo}">${s.tipo}</span>`
-    : `<span class="sello ${s.tipo}">${s.tipo}</span>`;
+    ? `<span class="tachada">${s.tipo_sin_ajuste}</span><span class="flecha">→</span><span class="sello por-evento">${s.tipo}</span>`
+    : `<span class="sello">${s.tipo}</span>`;
   $("#senal-texto").textContent = s.explicacion;
   $("#senal-evento").innerHTML = s.evento
     ? `<div class="alerta"><span class="etiqueta">Evento de ciberseguridad · ${fechaLarga(s.evento.fecha)}</span>${s.evento.descripcion}</div>` : "";
@@ -372,7 +408,7 @@ function dibujar(h, fecha) {
   const x = (i) => ml + (i / Math.max(total - 1, 1)) * (W - ml - mr);
   const y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
   const idx = Object.fromEntries(pts.map((p, i) => [p.fecha, i]));
-  const colSenal = { BUY: css("--tinta"), HOLD: css("--linea"), SELL: css("--rojo-fill") };
+  const colSenal = { BUY: css("--tinta"), HOLD: css("--linea"), SELL: css("--gris") };
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio del índice, señal diaria y eventos de ciberseguridad">`;
   // grilla
   for (let k = 0; k <= 3; k++) {
@@ -477,7 +513,7 @@ $("#m-corte").addEventListener("click", (e) => cambiarMandato({ corte_activo: e.
 $("#reiniciar").addEventListener("click", async () => { await api("/api/reiniciar", {}); await api("/api/perfil", estado.respuestas); await cargarPropuesta(); });
 
 /* ---------- inicio ---------- */
-armarPerfil().then(armarSenal);
+iniciarMotor().then(armarPerfil).then(armarSenal).catch((e) => { $("#carga").hidden = false; $("#carga").textContent = "No se pudo cargar el motor del prototipo: " + e.message; });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => mostrarSenal());
 </script>
 </body>

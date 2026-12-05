@@ -110,7 +110,7 @@ Arranca con 10.000 en `EFECTIVO` y 0 en `INDICE`. Lleva un registro de asientos 
 | `GET` / `POST` | `/mandato` | Ver o cambiar el monto máximo, el umbral y el botón de corte |
 | `POST` | `/reiniciar` | Vuelve la simulación al estado inicial |
 
-Todas las rutas van bajo `/api`. Al aprobar, el motor de reglas se vuelve a correr: si el mandato cambió después de la propuesta (por ejemplo, se activó el botón de corte), la aprobación se rechaza.
+Todas las rutas van bajo `/api`. La lógica de cada ruta vive en `src/api/servicio.py`, en Python puro: en local la expone FastAPI y en GitHub Pages la corre el navegador con Pyodide, así que las dos versiones dan el mismo resultado. Al aprobar, el motor de reglas se vuelve a correr: si el mandato cambió después de la propuesta (por ejemplo, se activó el botón de corte), la aprobación se rechaza.
 
 ### 8. Pantallas
 
@@ -145,7 +145,7 @@ prototipo/
 └── requirements.txt
 ```
 
-**Stack:** Python 3.11, FastAPI, pytest y HTML simple. No usa servicios externos ni descarga datos.
+**Stack:** Python 3.11, FastAPI, pytest y HTML simple. La versión publicada usa Pyodide para correr el mismo Python en el navegador. No usa servicios externos ni descarga datos.
 
 ## Plan
 

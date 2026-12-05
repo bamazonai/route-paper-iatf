@@ -2,6 +2,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api import app as modulo
+from src.api import servicio
 from src.core.billetera import APORTES, Billetera
 from src.core.rebalanceo import EFECTIVO, INDICE
 
@@ -111,3 +112,32 @@ def test_hold_no_genera_propuesta(cliente):
 
 def test_aprobar_id_inexistente(cliente):
     assert cliente.post("/api/aprobar", json={"id": "no-existe"}).status_code == 404
+
+
+# ---------- modo navegador (Pyodide) ----------
+import json
+
+
+def manejar(metodo, url, cuerpo=None):
+    r = json.loads(servicio.manejar(metodo, url, json.dumps(cuerpo) if cuerpo is not None else ""))
+    return r["estado"], r["datos"]
+
+
+def test_manejar_da_lo_mismo_que_la_api(cliente):
+    assert manejar("GET", "/api/senal?fecha=2025-05-28")[1] == cliente.get("/api/senal", params={"fecha": "2025-05-28"}).json()
+    assert manejar("GET", "/api/historial?fecha=2025-05-28&dias=30&despues=5")[1] == \
+        cliente.get("/api/historial", params={"fecha": "2025-05-28", "dias": 30, "despues": 5}).json()
+
+
+def test_manejar_flujo_y_errores():
+    manejar("POST", "/api/reiniciar", {})
+    estado, r = manejar("POST", "/api/propuesta", {"fecha": "2024-02-05"})
+    assert estado == 200 and r["resultado"]["decision"] == "PEDIR_CONFIRMACION"
+    estado, a = manejar("POST", "/api/aprobar", {"id": r["id"]})
+    assert estado == 200 and a["billetera"]["saldos"]["INDICE"] == 5_000
+    assert manejar("POST", "/api/aprobar", {"id": "x"})[0] == 404
+    assert manejar("GET", "/api/senal?fecha=2030-01-01")[0] == 422
+    assert manejar("POST", "/api/perfil", {"horizonte": 9, "caida": 1, "experiencia": 1})[0] == 422
+    assert manejar("POST", "/api/mandato", {"monto_maximo": -5})[0] == 422
+    assert manejar("POST", "/api/mandato", {"otra": 1})[0] == 422
+    assert manejar("GET", "/api/no-existe")[0] == 404
