@@ -118,7 +118,7 @@ Todas las rutas van bajo `/api`. La lógica de cada ruta vive en `src/api/servic
 2. **Señal explicada:** la señal, por qué salió así y si hubo un evento de ciberseguridad.
 3. **Aprobación:** la propuesta, la decisión del motor de reglas con su motivo y el botón para aprobar.
 
-El diseño sigue la línea gráfica del repositorio: DM Serif Display para títulos, Instrument Sans para el texto, la paleta de `tools/build_assets.py` y versión clara y oscura según el sistema.
+El prototipo tiene una línea propia, de producto fintech: fondo negro azulado con un brillo suave y una retícula fina, Poppins como única tipografía y un solo acento frío (menta) para la marca y las señales BUY. El coral queda reservado para los eventos de ciberseguridad, SELL y los rechazos. El tema oscuro es el principal; el claro se activa según el sistema.
 
 ## Verificación
 

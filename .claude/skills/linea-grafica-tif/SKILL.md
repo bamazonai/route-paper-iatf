@@ -75,3 +75,12 @@ En los diagramas Mermaid, el nodo clave se destaca así:
 
 ## Tono de los textos
 Español claro e impersonal, como el resto del repo ("se valida", "se entrena"). Las etiquetas describen qué es cada cosa, no venden. Las fechas futuras se marcan como estimadas.
+
+## El prototipo tiene su propia línea
+`prototipo/src/web/index.html` no usa la línea editorial: es una interfaz de producto fintech.
+- **Fondo:** negro azulado (`#050B0E`) con un brillo radial arriba y una retícula de 72 px que se desvanece hacia abajo.
+- **Tipografía:** Poppins (400, 500 y 600) para todo, con tracking cerrado (−0.03em) en títulos y cifras, y cifras tabulares.
+- **Color:** un solo acento, `--acento` (`#5EEAD4` en oscuro y `#0B8478` en claro), para la marca, BUY y los estados activos. `--rojo` (coral) se reserva para los eventos cyber, SELL y los rechazos.
+- **Formas:** tarjetas de radio 18 con borde de 1 px; pastillas redondas para los pasos, los botones y los estados.
+- **Temas:** el oscuro es el principal; el claro sale por `prefers-color-scheme: light`.
+- **Capturas:** cuando cambia la interfaz, se regeneran las capturas de `prototipo/docs/img/` en los dos temas.
