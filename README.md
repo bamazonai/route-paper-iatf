@@ -10,6 +10,7 @@
   <a href="#cómo-lo-vamos-a-lograr">Cómo funciona</a> ·
   <a href="#metodología-de-trabajo">Metodología</a> ·
   <a href="#dependencias-y-riesgos-principales">Riesgos</a> ·
+  <a href="#skills-para-claude">Skills</a> ·
   <a href="docs/glosario.md">Glosario</a>
 </p>
 
@@ -127,11 +128,22 @@ El detalle, con las fuentes de cada fase, está en [docs/metodologia-estudio.md]
 
 ---
 
+## Skills para Claude
+
+El repo incluye instrucciones (skills) para trabajar el TIF con Claude. Claude Code las carga solas desde `.claude/skills/`; en claude.ai se pueden subir como skills de la cuenta.
+
+| Skill | Para qué |
+|---|---|
+| [`quant-mentor`](.claude/skills/quant-mentor/SKILL.md) | Modo tutor: explica mercados, ML financiero y validación temporal, con el concepto antes que el código. |
+| [`tif-writing`](.claude/skills/tif-writing/SKILL.md) | Redacción y revisión de la memoria y las slides con criterio académico. |
+| [`linea-grafica-tif`](.claude/skills/linea-grafica-tif/SKILL.md) | Línea gráfica del repo: tokens, tipografía, componentes y cómo crear o modificar imágenes. |
+
 ## Estructura del repositorio
 
 ```
 route-paper-iatf/
 ├── README.md                     # esta página
+├── .claude/skills/               # skills para Claude (tutor, redacción, línea gráfica)
 ├── fases/
 │   ├── 01-fundamentos/
 │   ├── 02-datos-y-eda/
@@ -144,6 +156,7 @@ route-paper-iatf/
 │   ├── metodologia-proyecto.md   # CRISP-DM, sprints y vigilancia
 │   ├── metodologia-estudio.md    # ciclo de estudio y Gemini Notebook
 │   └── glosario.md               # términos de mercado y validación
+├── prototipo/                    # prototipo del MVP: código, tests y demo
 ├── assets/
 │   ├── img/                      # banner y diagramas (SVG, versión clara y -oscuro)
 │   └── fonts/                    # DM Serif Display e Instrument Sans (OFL)
