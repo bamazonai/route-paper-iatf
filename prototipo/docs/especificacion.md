@@ -106,12 +106,19 @@ Arranca con 10.000 en `EFECTIVO` y 0 en `INDICE`. Lleva un registro de asientos 
 | `POST` | `/propuesta` | Arma la propuesta y la pasa por el motor de reglas |
 | `POST` | `/aprobar` | Ejecuta en la billetera una propuesta aprobada o confirmada |
 | `GET` | `/billetera` | Muestra saldos y movimientos |
+| `GET` | `/historial` | Precios, eventos y señal de cada día para el gráfico; puede sumar los días siguientes solo para mostrarlos |
+| `GET` / `POST` | `/mandato` | Ver o cambiar el monto máximo, el umbral y el botón de corte |
+| `POST` | `/reiniciar` | Vuelve la simulación al estado inicial |
+
+Todas las rutas van bajo `/api`. La lógica de cada ruta vive en `src/api/servicio.py`, en Python puro: en local la expone FastAPI y en GitHub Pages la corre el navegador con Pyodide, así que las dos versiones dan el mismo resultado. Al aprobar, el motor de reglas se vuelve a correr: si el mandato cambió después de la propuesta (por ejemplo, se activó el botón de corte), la aprobación se rechaza.
 
 ### 8. Pantallas
 
 1. **Perfil de riesgo:** las tres preguntas y el resultado.
 2. **Señal explicada:** la señal, por qué salió así y si hubo un evento de ciberseguridad.
 3. **Aprobación:** la propuesta, la decisión del motor de reglas con su motivo y el botón para aprobar.
+
+El diseño sigue la línea gráfica del repositorio: DM Serif Display para títulos, Instrument Sans para el texto, la paleta de `tools/build_assets.py` y versión clara y oscura según el sistema.
 
 ## Verificación
 
@@ -138,7 +145,7 @@ prototipo/
 └── requirements.txt
 ```
 
-**Stack:** Python 3.11, FastAPI, pytest y HTML simple. No usa servicios externos ni descarga datos.
+**Stack:** Python 3.11, FastAPI, pytest y HTML simple. La versión publicada usa Pyodide para correr el mismo Python en el navegador. No usa servicios externos ni descarga datos.
 
 ## Plan
 
