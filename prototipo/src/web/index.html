@@ -4,30 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robo-advisor para bancos · prototipo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23071014%27/%3E%3Cpath d=%27M7 21l6-6 4 3 8-8%27 stroke=%27%235EEAD4%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23141414%27/%3E%3Cpath d=%27M7 21l6-6 4 3 8-8%27 stroke=%27%23D91E2B%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("fonts/Poppins-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Poppins"; src: url("fonts/Poppins-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
-/* Línea gráfica: negro azulado, una sans geométrica, retícula fina y un solo acento frío.
-   --acento: marca, BUY y estado activo · --rojo: eventos cyber, SELL y rechazos. */
+/* Estructura tipo producto fintech (retícula, brillo, Poppins) con la paleta de argonias:
+   rojo, rojo profundo, tinta y hueso. El rojo marca lo importante: estado activo, eventos cyber y alertas.
+   BUY va en tinta, HOLD en línea y SELL en gris. */
 :root {
   color-scheme: dark;
-  --fondo: #050B0E; --papel: #0A1519; --suave: #101E23; --linea: #1D2D33;
-  --tinta: #EEF3F4; --gris: #8A9CA1;
-  --acento: #5EEAD4; --acento-suave: rgba(94, 234, 212, .1); --sobre-acento: #03211D;
-  --rojo: #FF6B6B; --rojo-fill: #E5484D; --rosado: rgba(255, 107, 107, .1);
-  --brillo: rgba(38, 104, 116, .38); --reticula: rgba(255, 255, 255, .045);
+  --fondo: #0F0E0D; --papel: #181614; --suave: #211E1B; --linea: #2E2A26;
+  --tinta: #F3EEE6; --gris: #A39B91;
+  --acento: #F0505B; --acento-fill: #D91E2B; --acento-suave: rgba(217, 30, 43, .12); --sobre-acento: #FFFFFF;
+  --rojo: #F0505B; --rojo-fill: #D91E2B; --rojo-p: #8E1520; --rosado: rgba(217, 30, 43, .12);
+  --brillo: rgba(217, 30, 43, .16); --reticula: rgba(250, 247, 242, .04);
 }
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --fondo: #F3F6F7; --papel: #FFFFFF; --suave: #EAF0F1; --linea: #D7E0E2;
-    --tinta: #071014; --gris: #52646A;
-    --acento: #0B8478; --acento-suave: rgba(11, 132, 120, .09); --sobre-acento: #FFFFFF;
-    --rojo: #D33A40; --rojo-fill: #D33A40; --rosado: rgba(211, 58, 64, .08);
-    --brillo: rgba(94, 234, 212, .22); --reticula: rgba(7, 16, 20, .05);
+    --fondo: #FAF7F2; --papel: #FFFFFF; --suave: #F1ECE4; --linea: #DDD6CB;
+    --tinta: #141414; --gris: #6B655E;
+    --acento: #D91E2B; --acento-fill: #D91E2B; --acento-suave: rgba(217, 30, 43, .07); --sobre-acento: #FFFFFF;
+    --rojo: #D91E2B; --rojo-fill: #D91E2B; --rojo-p: #8E1520; --rosado: #FBEAEA;
+    --brillo: rgba(217, 30, 43, .07); --reticula: rgba(20, 20, 20, .045);
   }
 }
 * { box-sizing: border-box; }
@@ -83,7 +84,7 @@ header .etiqueta::before { content: ""; width: 28px; height: 1px; background: va
 .resultado-perfil .serif { font-size: 44px; line-height: 1; }
 .barra { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--suave); min-width: 260px; flex: 1; }
 .barra span { display: block; transition: width .4s ease; }
-.barra .b-indice { background: var(--acento); }
+.barra .b-indice { background: var(--tinta); }
 .barra .b-efectivo { background: var(--linea); }
 .leyenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--gris); margin-top: 10px; }
 .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
@@ -91,7 +92,7 @@ header .etiqueta::before { content: ""; width: 28px; height: 1px; background: va
 /* Botones */
 .boton { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
          background: var(--tinta); color: var(--fondo); font-weight: 500; font-size: 14px; transition: background .15s, color .15s; }
-.boton:hover { background: var(--acento); color: var(--sobre-acento); }
+.boton:hover { background: var(--acento-fill); color: var(--sobre-acento); }
 .boton:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 .boton[disabled] { cursor: not-allowed; background: var(--suave); color: var(--gris); }
 .boton.secundario { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linea); }
@@ -106,7 +107,7 @@ header .etiqueta::before { content: ""; width: 28px; height: 1px; background: va
 .chip:hover { color: var(--tinta); border-color: var(--acento); }
 .chip:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 .senal-grande { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.sello { font-weight: 600; font-size: 68px; line-height: 1; letter-spacing: -.04em; color: var(--acento); }
+.sello { font-weight: 600; font-size: 68px; line-height: 1; letter-spacing: -.04em; color: var(--tinta); }
 .sello.por-evento { color: var(--rojo); }
 .tachada { font-weight: 500; font-size: 28px; letter-spacing: -.03em; color: var(--gris); text-decoration: line-through; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; }
 .flecha { color: var(--gris); font-size: 22px; }
@@ -126,14 +127,14 @@ header .etiqueta::before { content: ""; width: 28px; height: 1px; background: va
 .reglas li { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 12px; font-size: 13.5px; color: var(--gris); }
 .reglas li b { font-weight: 500; color: var(--tinta); }
 .reglas .marca { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; border: 1px solid var(--linea); }
-.reglas li.paso-ok .marca { border-color: var(--acento); color: var(--acento); }
+.reglas li.paso-ok .marca { border-color: var(--gris); color: var(--tinta); }
 .reglas li.decide { background: var(--suave); color: var(--tinta); }
 .reglas li.decide.RECHAZAR { background: var(--rosado); }
 .reglas li.decide.RECHAZAR .marca { background: var(--rojo-fill); border-color: var(--rojo-fill); color: #fff; }
-.reglas li.decide.PEDIR_CONFIRMACION .marca, .reglas li.decide.APROBAR .marca { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.reglas li.decide.PEDIR_CONFIRMACION .marca, .reglas li.decide.APROBAR .marca { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
 .reglas li.no-llega { opacity: .4; }
 .decision { display: inline-block; font-weight: 500; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; margin-top: 18px; }
-.decision.APROBAR { background: var(--acento); color: var(--sobre-acento); }
+.decision.APROBAR { background: var(--tinta); color: var(--fondo); }
 .decision.PEDIR_CONFIRMACION { box-shadow: inset 0 0 0 1px var(--acento); color: var(--acento); }
 .decision.RECHAZAR { background: var(--rojo-fill); color: #fff; }
 .motivo { margin: 10px 0 0; font-size: 14.5px; }
@@ -183,7 +184,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         <div class="serif" id="perfil-nombre">—</div>
         <div style="flex:1; min-width:260px">
           <div class="barra" aria-hidden="true"><span class="b-indice" id="perfil-b1"></span><span class="b-efectivo" id="perfil-b2"></span></div>
-          <div class="leyenda"><span><i style="background:var(--acento)"></i><span id="perfil-pi">—</span> en el índice</span><span><i style="background:var(--linea)"></i><span id="perfil-pe">—</span> en efectivo</span></div>
+          <div class="leyenda"><span><i style="background:var(--tinta)"></i><span id="perfil-pi">—</span> en el índice</span><span><i style="background:var(--linea)"></i><span id="perfil-pe">—</span> en efectivo</span></div>
         </div>
       </div>
       <div class="acciones"><button class="boton" data-ir="senal">Ver la señal →</button></div>
@@ -226,7 +227,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px">
         <span class="etiqueta">Últimos 90 días hábiles y los 10 siguientes · serie ilustrativa</span>
         <div class="leyenda" style="margin:0">
-          <span><i style="background:var(--acento)"></i>BUY</span><span><i style="background:var(--linea)"></i>HOLD</span><span><i style="background:var(--rojo)"></i>SELL</span>
+          <span><i style="background:var(--tinta)"></i>BUY</span><span><i style="background:var(--linea)"></i>HOLD</span><span><i style="background:var(--gris)"></i>SELL</span>
           <span><i style="background:var(--rojo); border-radius:50%"></i>Evento grave</span><span><i style="background:var(--gris); border-radius:50%"></i>Evento menor</span><span><i style="background:repeating-linear-gradient(90deg,var(--gris) 0 3px,transparent 3px 5px); height:2px; width:16px; vertical-align:3px"></i>Después: el modelo no lo ve</span>
         </div>
       </div>
@@ -426,7 +427,7 @@ function dibujar(h, fecha) {
   const x = (i) => ml + (i / Math.max(total - 1, 1)) * (W - ml - mr);
   const y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
   const idx = Object.fromEntries(pts.map((p, i) => [p.fecha, i]));
-  const colSenal = { BUY: css("--acento"), HOLD: css("--linea"), SELL: css("--rojo") };
+  const colSenal = { BUY: css("--tinta"), HOLD: css("--linea"), SELL: css("--gris") };
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Precio del índice, señal diaria y eventos de ciberseguridad">`;
   // grilla
   for (let k = 0; k <= 3; k++) {

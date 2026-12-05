@@ -118,7 +118,7 @@ Todas las rutas van bajo `/api`. La lógica de cada ruta vive en `src/api/servic
 2. **Señal explicada:** la señal, por qué salió así y si hubo un evento de ciberseguridad.
 3. **Aprobación:** la propuesta, la decisión del motor de reglas con su motivo y el botón para aprobar.
 
-El prototipo tiene una línea propia, de producto fintech: fondo negro azulado con un brillo suave y una retícula fina, Poppins como única tipografía y un solo acento frío (menta) para la marca y las señales BUY. El coral queda reservado para los eventos de ciberseguridad, SELL y los rechazos. El tema oscuro es el principal; el claro se activa según el sistema.
+El prototipo usa una estructura de producto fintech (fondo oscuro con brillo suave y retícula fina, Poppins como única tipografía, pastillas y tarjetas de borde fino) con la paleta del repositorio: rojo, rojo profundo, tinta y hueso. El rojo marca lo importante: el estado activo, los eventos de ciberseguridad y las alertas. BUY va en tinta, HOLD en línea y SELL en gris. El tema oscuro es el principal; el claro se activa según el sistema.
 
 ## Verificación
 
