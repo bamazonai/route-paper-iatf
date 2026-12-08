@@ -1,5 +1,7 @@
 """Datos sintéticos de precios y eventos de ciberseguridad (especificación, componente 2).
 
+Cuatro activos: un índice de acciones (la serie de la versión 1, sin cambios), bonos, oro y bitcoin.
+
 Uso:
     python -m src.core.datos            # genera data/precios.csv y data/eventos_cyber.csv
 """
@@ -15,7 +17,10 @@ DIAS = 500
 INICIO = date(2024, 1, 2)
 CARPETA = Path(__file__).resolve().parents[2] / "data"
 
-COLUMNAS_PRECIOS = ["fecha", "precio"]
+ACCIONES, BONOS, ORO, BTC = "ACCIONES", "BONOS", "ORO", "BTC"
+ACTIVOS = (ACCIONES, BONOS, ORO, BTC)
+
+COLUMNAS_PRECIOS = ["fecha", *ACTIVOS]
 COLUMNAS_EVENTOS = ["fecha", "severidad", "descripcion"]
 SEVERIDADES = ("baja", "media", "alta")
 
@@ -38,6 +43,14 @@ DESCRIPCIONES = {
     ],
 }
 
+# Cómo se mueve cada activo además del índice: (precio inicial, deriva diaria, volatilidad diaria,
+# efecto el día de una caída de las acciones, efecto el día de un evento cyber alto).
+PARAMETROS = {
+    BONOS: (100.0, 0.0001, 0.003, +0.004, 0.0),
+    ORO: (100.0, 0.0002, 0.009, +0.012, 0.0),
+    BTC: (42_000.0, 0.0008, 0.030, -0.070, -0.050),
+}
+
 
 @dataclass(frozen=True)
 class Precio:
@@ -52,6 +65,32 @@ class Evento:
     descripcion: str
 
 
+@dataclass(frozen=True)
+class Mercado:
+    """Precios de todos los activos, alineados por fecha, y los eventos de ciberseguridad."""
+
+    fechas: tuple[date, ...]
+    precios: dict[str, tuple[float, ...]]
+    eventos: tuple[Evento, ...]
+
+    def serie(self, activo: str = ACCIONES) -> list[Precio]:
+        return [Precio(f, p) for f, p in zip(self.fechas, self.precios[activo])]
+
+    def indice(self, fecha: date) -> int:
+        return self._posiciones()[fecha]
+
+    def precios_del_dia(self, fecha: date) -> dict[str, float]:
+        i = self.indice(fecha)
+        return {a: self.precios[a][i] for a in ACTIVOS}
+
+    def _posiciones(self) -> dict[date, int]:
+        cache = self.__dict__.get("_cache_pos")
+        if cache is None:
+            cache = {f: i for i, f in enumerate(self.fechas)}
+            object.__setattr__(self, "_cache_pos", cache)
+        return cache
+
+
 def _dias_habiles(inicio: date, cantidad: int) -> list[date]:
     dias, actual = [], inicio
     while len(dias) < cantidad:
@@ -61,8 +100,8 @@ def _dias_habiles(inicio: date, cantidad: int) -> list[date]:
     return dias
 
 
-def generar(semilla: int = SEMILLA, dias: int = DIAS) -> tuple[list[Precio], list[Evento]]:
-    """Genera precios y eventos. Con la misma semilla, el resultado es siempre igual."""
+def generar_mercado(semilla: int = SEMILLA, dias: int = DIAS) -> Mercado:
+    """Genera todos los activos y los eventos. Con la misma semilla, el resultado es siempre igual."""
     rng = random.Random(semilla)
     fechas = _dias_habiles(INICIO, dias)
 
@@ -73,12 +112,12 @@ def generar(semilla: int = SEMILLA, dias: int = DIAS) -> tuple[list[Precio], lis
         if all(abs(i - j) > 40 for j in caidas):
             caidas.add(i)
 
-    precios, nivel = [], 100.0
-    for i, fecha in enumerate(fechas):
+    acciones, nivel = [], 100.0
+    for i in range(dias):
         if i > 0:
             retorno = rng.uniform(-0.08, -0.05) if i in caidas else rng.gauss(0.0004, 0.01)
             nivel *= 1 + retorno
-        precios.append(Precio(fecha, round(nivel, 2)))
+        acciones.append(round(nivel, 2))
 
     eventos: dict[date, Evento] = {}
     # Cada caída viene con un evento alto. En la mitad, el evento llega 2 o 3 días hábiles
@@ -94,30 +133,62 @@ def generar(semilla: int = SEMILLA, dias: int = DIAS) -> tuple[list[Precio], lis
             severidad = rng.choice(("baja", "baja", "media"))
             eventos[fecha] = Evento(fecha, severidad, rng.choice(DESCRIPCIONES[severidad]))
 
-    return precios, sorted(eventos.values(), key=lambda e: e.fecha)
+    # Los demás activos usan otro generador, para no alterar la serie de acciones ni los eventos.
+    rng2 = random.Random(semilla + 1_000)
+    altos = {e.fecha for e in eventos.values() if e.severidad == "alta"}
+    precios = {ACCIONES: tuple(acciones)}
+    for activo, (inicial, deriva, vol, en_caida, en_evento) in PARAMETROS.items():
+        serie, nivel = [], inicial
+        for i, fecha in enumerate(fechas):
+            if i > 0:
+                retorno = rng2.gauss(deriva, vol)
+                if i in caidas:
+                    retorno += en_caida
+                if fecha in altos:
+                    retorno += en_evento
+                nivel *= 1 + retorno
+            serie.append(round(nivel, 2))
+        precios[activo] = tuple(serie)
+
+    return Mercado(tuple(fechas), precios, tuple(sorted(eventos.values(), key=lambda e: e.fecha)))
 
 
-def guardar(precios: list[Precio], eventos: list[Evento], carpeta: Path = CARPETA) -> None:
+def generar(semilla: int = SEMILLA, dias: int = DIAS) -> tuple[list[Precio], list[Evento]]:
+    """Serie del índice de acciones y eventos (la interfaz de la versión 1)."""
+    m = generar_mercado(semilla, dias)
+    return m.serie(ACCIONES), list(m.eventos)
+
+
+def guardar(mercado: Mercado, carpeta: Path = CARPETA) -> None:
     carpeta.mkdir(parents=True, exist_ok=True)
     with open(carpeta / "precios.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(COLUMNAS_PRECIOS)
-        w.writerows((p.fecha.isoformat(), f"{p.precio:.2f}") for p in precios)
+        for i, fecha in enumerate(mercado.fechas):
+            w.writerow([fecha.isoformat(), *(f"{mercado.precios[a][i]:.2f}" for a in ACTIVOS)])
     with open(carpeta / "eventos_cyber.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(COLUMNAS_EVENTOS)
-        w.writerows((e.fecha.isoformat(), e.severidad, e.descripcion) for e in eventos)
+        w.writerows((e.fecha.isoformat(), e.severidad, e.descripcion) for e in mercado.eventos)
+
+
+def cargar_mercado(carpeta: Path = CARPETA) -> Mercado:
+    with open(carpeta / "precios.csv", encoding="utf-8") as f:
+        filas = list(csv.DictReader(f))
+    fechas = tuple(date.fromisoformat(r["fecha"]) for r in filas)
+    precios = {a: tuple(float(r[a]) for r in filas) for a in ACTIVOS}
+    with open(carpeta / "eventos_cyber.csv", encoding="utf-8") as f:
+        eventos = tuple(Evento(date.fromisoformat(r["fecha"]), r["severidad"], r["descripcion"]) for r in csv.DictReader(f))
+    return Mercado(fechas, precios, eventos)
 
 
 def cargar(carpeta: Path = CARPETA) -> tuple[list[Precio], list[Evento]]:
-    with open(carpeta / "precios.csv", encoding="utf-8") as f:
-        precios = [Precio(date.fromisoformat(r["fecha"]), float(r["precio"])) for r in csv.DictReader(f)]
-    with open(carpeta / "eventos_cyber.csv", encoding="utf-8") as f:
-        eventos = [Evento(date.fromisoformat(r["fecha"]), r["severidad"], r["descripcion"]) for r in csv.DictReader(f)]
-    return precios, eventos
+    """Serie del índice de acciones y eventos (la interfaz de la versión 1)."""
+    m = cargar_mercado(carpeta)
+    return m.serie(ACCIONES), list(m.eventos)
 
 
 if __name__ == "__main__":
-    p, e = generar()
-    guardar(p, e)
-    print(f"Generados {len(p)} precios y {len(e)} eventos en {CARPETA}")
+    m = generar_mercado()
+    guardar(m)
+    print(f"Generados {len(m.fechas)} días de {len(ACTIVOS)} activos y {len(m.eventos)} eventos en {CARPETA}")

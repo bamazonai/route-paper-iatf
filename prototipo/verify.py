@@ -36,10 +36,11 @@ def revisar_csv(nombre: str, columnas: list[str]) -> list[dict]:
 
 
 print("Datos")
-revisar_csv("precios.csv", datos.COLUMNAS_PRECIOS)
+precios = revisar_csv("precios.csv", datos.COLUMNAS_PRECIOS)
+check(all(float(f[a]) > 0 for f in precios for a in datos.ACTIVOS), "todos los precios son positivos")
 eventos = revisar_csv("eventos_cyber.csv", datos.COLUMNAS_EVENTOS)
 check(all(e["severidad"] in datos.SEVERIDADES for e in eventos), "las severidades son baja, media o alta")
-check(datos.cargar() == datos.generar(), f"los datos coinciden con la semilla {datos.SEMILLA}")
+check(datos.cargar_mercado() == datos.generar_mercado(), f"los datos coinciden con la semilla {datos.SEMILLA}")
 
 print("Tests")
 check(subprocess.call([sys.executable, "-m", "pytest", "-q"]) == 0, "pytest pasa")

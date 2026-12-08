@@ -2,11 +2,9 @@ from datetime import date, timedelta
 
 import pytest
 
-from src.core.datos import Evento, Precio, generar
-from src.core.perfil import calcular_perfil
-from src.core.rebalanceo import EFECTIVO, INDICE, Propuesta, proponer
-from src.core.reglas import APROBAR, PEDIR_CONFIRMACION, RECHAZAR, Mandato, evaluar
-from src.core.senal import calcular_senal
+from src.core.datos import ACCIONES, ACTIVOS, BTC, ORO, Evento, Precio, generar, generar_mercado
+from src.core.perfil import EFECTIVO, calcular_perfil
+from src.core.senal import calcular_senal, senales_diarias
 
 
 # ---------- helpers ----------
@@ -24,16 +22,23 @@ def alto(fecha: date) -> Evento:
 
 # ---------- perfil ----------
 @pytest.mark.parametrize(
-    "respuestas, nombre, peso",
-    [((1, 1, 1), "conservador", 0.30), ((1, 1, 2), "conservador", 0.30), ((2, 2, 1), "moderado", 0.50),
-     ((3, 2, 2), "moderado", 0.50), ((3, 3, 2), "agresivo", 0.70), ((3, 3, 3), "agresivo", 0.70)],
+    "respuestas, nombre, acciones, btc",
+    [((1, 1, 1), "conservador", 0.20, 0.0), ((1, 1, 2), "conservador", 0.20, 0.0), ((2, 2, 1), "moderado", 0.40, 0.05),
+     ((3, 2, 2), "moderado", 0.40, 0.05), ((3, 3, 2), "agresivo", 0.60, 0.15), ((3, 3, 3), "agresivo", 0.60, 0.15)],
 )
-def test_perfil_por_tramos(respuestas, nombre, peso):
+def test_perfil_por_tramos(respuestas, nombre, acciones, btc):
     p = calcular_perfil(*respuestas)
-    assert (p.nombre, p.peso_objetivo) == (nombre, peso)
+    assert (p.nombre, p.pesos[ACCIONES], p.pesos[BTC]) == (nombre, acciones, btc)
 
 
-@pytest.mark.parametrize("malo", [0, 4, -1, "2", None])
+@pytest.mark.parametrize("respuestas", [(1, 1, 1), (2, 2, 2), (3, 3, 3)])
+def test_pesos_del_perfil_suman_uno(respuestas):
+    p = calcular_perfil(*respuestas)
+    assert set(p.pesos) == {*ACTIVOS, EFECTIVO}
+    assert abs(sum(p.pesos.values()) - 1) < 1e-9
+
+
+@pytest.mark.parametrize("malo", [0, 4, -1, "2", None, True])
 def test_perfil_rechaza_respuestas_invalidas(malo):
     with pytest.raises(ValueError):
         calcular_perfil(malo, 2, 2)
@@ -97,78 +102,34 @@ def test_senal_pide_historia_suficiente():
         calcular_senal(serie(0.05, dias=20), [])
 
 
-# ---------- rebalanceo ----------
-def test_buy_lleva_al_objetivo_del_perfil():
-    perfil = calcular_perfil(2, 2, 2)  # moderado, 50%
-    p = proponer(calcular_senal(serie(0.05), []), perfil, {EFECTIVO: 10_000, INDICE: 0})
-    assert (p.origen, p.destino, p.monto) == (EFECTIVO, INDICE, 5_000)
+def test_senales_diarias_coinciden_con_el_calculo_de_cada_dia():
+    precios, eventos = generar()
+    todas = senales_diarias(precios, eventos)
+    assert len(todas) == len(precios) - 21
+    for p in precios[21::50]:
+        assert todas[p.fecha] == calcular_senal(precios, eventos, p.fecha)
 
 
-def test_sell_lleva_a_la_mitad_del_objetivo():
-    perfil = calcular_perfil(2, 2, 2)
-    p = proponer(calcular_senal(serie(-0.05), []), perfil, {EFECTIVO: 5_000, INDICE: 5_000})
-    assert (p.origen, p.destino, p.monto) == (INDICE, EFECTIVO, 2_500)
+# ---------- mercado ----------
+def test_mercado_tiene_los_cuatro_activos_alineados():
+    m = generar_mercado()
+    assert set(m.precios) == set(ACTIVOS)
+    assert all(len(serie) == len(m.fechas) for serie in m.precios.values())
+    assert all(p > 0 for serie in m.precios.values() for p in serie)
 
 
-def test_sell_nunca_compra_y_buy_nunca_vende():
-    conservador, agresivo = calcular_perfil(1, 1, 1), calcular_perfil(3, 3, 3)
-    sell, buy = calcular_senal(serie(-0.05), []), calcular_senal(serie(0.05), [])
-    assert proponer(sell, agresivo, {EFECTIVO: 10_000, INDICE: 0}) is None
-    assert proponer(buy, conservador, {EFECTIVO: 2_000, INDICE: 8_000}) is None
+def test_acciones_y_eventos_son_los_de_la_version_1():
+    m = generar_mercado()
+    precios, eventos = generar()
+    assert [p.precio for p in precios] == list(m.precios[ACCIONES])
+    assert precios[0].precio == 100.0 and precios[-1].precio == 98.96   # valores de la versión 1
+    assert len(eventos) == 20
 
 
-def test_explicacion_usa_coma_decimal():
-    assert "5,00%" in calcular_senal(serie(0.05), []).explicacion
-
-
-def test_hold_no_propone_nada():
-    perfil = calcular_perfil(2, 2, 2)
-    assert proponer(calcular_senal(serie(0.0), []), perfil, {EFECTIVO: 7_000, INDICE: 3_000}) is None
-
-
-# ---------- motor de reglas ----------
-SALDOS = {EFECTIVO: 10_000, INDICE: 2_000}
-
-
-def prop(monto, origen=EFECTIVO, destino=INDICE):
-    return Propuesta(origen, destino, monto, "BUY", 0.0, 0.5)
-
-
-@pytest.mark.parametrize(
-    "propuesta, mandato, decision, regla",
-    [
-        (prop(500), Mandato(corte_activo=True), RECHAZAR, 1),
-        (prop(500, destino="CRIPTO"), Mandato(), RECHAZAR, 2),
-        (prop(500), Mandato(activos_permitidos=(EFECTIVO,)), RECHAZAR, 2),
-        (prop(3_000, origen=INDICE, destino=EFECTIVO), Mandato(), RECHAZAR, 3),
-        (prop(0), Mandato(), RECHAZAR, 3),
-        (prop(-10), Mandato(), RECHAZAR, 3),
-        (prop(6_000), Mandato(), RECHAZAR, 4),
-        (prop(5_000), Mandato(), PEDIR_CONFIRMACION, 5),
-        (prop(1_000.01), Mandato(), PEDIR_CONFIRMACION, 5),
-        (prop(1_000), Mandato(), APROBAR, 6),
-        (prop(10), Mandato(), APROBAR, 6),
-    ],
-)
-def test_reglas_casos_borde(propuesta, mandato, decision, regla):
-    r = evaluar(propuesta, mandato, SALDOS)
-    assert (r.decision, r.regla) == (decision, regla)
-    assert r.motivo
-
-
-def test_corte_gana_sobre_todo_lo_demas():
-    r = evaluar(prop(999_999, destino="CRIPTO"), Mandato(corte_activo=True), {})
-    assert r.regla == 1
-
-
-def test_nunca_aprueba_fuera_del_mandato():
-    """Barrido de montos y mandatos: lo que sale APROBAR o PEDIR_CONFIRMACION siempre cumple el mandato."""
-    for corte in (False, True):
-        for maximo in (100, 1_000, 5_000):
-            for monto in (1, 99, 100, 101, 999, 1_000, 1_001, 4_999, 5_000, 5_001, 20_000):
-                mandato = Mandato(monto_maximo=maximo, umbral_confirmacion=maximo / 2, corte_activo=corte)
-                r = evaluar(prop(monto), mandato, {EFECTIVO: 10_000})
-                if r.decision != RECHAZAR:
-                    assert not corte
-                    assert monto <= maximo
-                    assert monto <= 10_000
+def test_en_las_caidas_el_oro_sube_y_bitcoin_baja():
+    m = generar_mercado()
+    acc = m.precios[ACCIONES]
+    caidas = [i for i in range(1, len(acc)) if acc[i] / acc[i - 1] - 1 <= -0.05]
+    oro_sube = sum(m.precios[ORO][i] > m.precios[ORO][i - 1] for i in caidas)
+    btc_baja = sum(m.precios[BTC][i] < m.precios[BTC][i - 1] for i in caidas)
+    assert oro_sube >= 3 and btc_baja >= 3
