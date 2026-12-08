@@ -72,3 +72,8 @@ def calcular_senal(
         explicacion += f" Hubo un evento de ciberseguridad grave el {evento.fecha:%d/%m/%Y} ({evento.descripcion}), por eso {cambio}."
 
     return Senal(hoy.fecha, tipo, base, retorno, evento, explicacion)
+
+
+def senales_diarias(precios: list[Precio], eventos: list[Evento], ventana: int = VENTANA) -> dict[date, Senal]:
+    """La señal de cada día con historia suficiente. Cada una usa solo datos hasta su fecha."""
+    return {p.fecha: calcular_senal(precios, eventos, p.fecha, ventana=ventana) for p in precios[ventana + 1:]}

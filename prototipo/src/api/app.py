@@ -23,7 +23,7 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 
 servicio.cargar_datos()
 
-app = FastAPI(title="Robo-advisor para bancos (prototipo)", version="0.2.0")
+app = FastAPI(title="Robo-advisor para bancos (prototipo)", version="0.3.0")
 app.mount("/fonts", StaticFiles(directory=RAIZ / "assets" / "fonts"), name="fonts")
 
 
@@ -50,6 +50,10 @@ class PedidoPropuesta(BaseModel):
 
 class PedidoAprobacion(BaseModel):
     id: str
+
+
+class PedidoTarifa(BaseModel):
+    clave: str
 
 
 @app.get("/", include_in_schema=False)
@@ -107,9 +111,24 @@ def aprobar(a: PedidoAprobacion):
     return servicio.aprobar(a.id)
 
 
-@app.get("/api/billetera")
-def billetera():
-    return servicio.billetera()
+@app.get("/api/tarifa")
+def ver_tarifa():
+    return servicio.ver_tarifa()
+
+
+@app.post("/api/tarifa")
+def elegir_tarifa(t: PedidoTarifa):
+    return servicio.elegir_tarifa(t.clave)
+
+
+@app.get("/api/cartera")
+def cartera(fecha: date | None = None):
+    return servicio.cartera(fecha)
+
+
+@app.get("/api/backtest")
+def backtest(perfil: str | None = None, tarifa: str | None = None):
+    return servicio.backtest(perfil, tarifa)
 
 
 @app.post("/api/reiniciar")

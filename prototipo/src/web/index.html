@@ -53,7 +53,7 @@ header .etiqueta { display: inline-flex; align-items: center; gap: 10px; }
 header .etiqueta::before { content: ""; width: 28px; height: 1px; background: var(--acento); }
 
 /* Pasos */
-.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 44px 0 28px; padding: 6px; border: 1px solid var(--linea); border-radius: 999px; background: var(--papel); }
+.pasos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 44px 0 28px; padding: 6px; border: 1px solid var(--linea); border-radius: 999px; background: var(--papel); }
 .paso { all: unset; cursor: pointer; text-align: center; padding: 10px 14px; border-radius: 999px; color: var(--gris);
         font-weight: 500; font-size: 13px; transition: color .15s, background .15s; }
 .paso:hover { color: var(--tinta); }
@@ -157,6 +157,43 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .vacio { color: var(--gris); padding: 18px 0; }
 .pie { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--linea); color: var(--gris); font-size: 12.5px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .aviso { padding: 12px 16px; border-radius: 12px; background: var(--suave); border: 1px solid var(--linea); font-size: 13.5px; margin-top: 16px; }
+
+/* Activos: tonos de tinta, sin colores nuevos */
+.a-ACCIONES { background: var(--tinta); }
+.a-BTC { background: color-mix(in srgb, var(--tinta) 68%, var(--papel)); }
+.a-ORO { background: color-mix(in srgb, var(--tinta) 44%, var(--papel)); }
+.a-BONOS { background: color-mix(in srgb, var(--tinta) 24%, var(--papel)); }
+.a-EFECTIVO { background: var(--linea); }
+.barra.multi { height: 10px; gap: 2px; background: transparent; }
+.barra.multi span { border-radius: 2px; }
+.punto { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+.comparar { display: grid; grid-template-columns: 70px 1fr; gap: 8px 12px; align-items: center; margin-top: 14px; font-size: 12.5px; color: var(--gris); }
+
+/* Selector de opciones (pastillas) */
+.segmentos { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--linea); border-radius: 999px; background: var(--fondo); flex-wrap: wrap; }
+.segmento { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; color: var(--gris); transition: color .15s, background .15s; }
+.segmento:hover { color: var(--tinta); }
+.segmento[aria-pressed="true"] { background: var(--suave); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linea); }
+.segmento:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Indicadores */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 860px) { .kpis { grid-template-columns: 1fr 1fr; } }
+.kpi .valor { font-size: 28px; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.2; margin-top: 6px; }
+.kpi .sub { font-size: 12.5px; color: var(--gris); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+/* Tablas de producto */
+.tabla { overflow-x: auto; }
+.tabla table { margin-top: 12px; }
+.tabla td { white-space: nowrap; }
+.tabla tfoot td { font-weight: 500; border-bottom: 0; }
+.lado { font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.estado-orden { display: inline-block; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--linea); color: var(--gris); }
+.estado-orden.RECHAZADA { box-shadow: inset 0 0 0 1px var(--acento); color: var(--acento); }
+.negativo { color: var(--gris); }
+details.asientos summary { cursor: pointer; font-size: 13px; color: var(--gris); margin-top: 6px; }
+details.asientos summary:hover { color: var(--tinta); }
+.cabecera-tarjeta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -170,9 +207,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   <div class="aviso" id="carga" hidden role="status">Cargando el motor en Python dentro del navegador. Tarda unos segundos la primera vez.</div>
 
   <nav class="pasos" role="tablist" aria-label="Pasos">
-    <button class="paso" role="tab" data-ir="perfil" aria-selected="true">1 · Perfil de riesgo</button>
-    <button class="paso" role="tab" data-ir="senal" aria-selected="false">2 · Señal explicada</button>
-    <button class="paso" role="tab" data-ir="aprobacion" aria-selected="false">3 · Aprobación</button>
+    <button class="paso" role="tab" data-ir="perfil" aria-selected="true">1 · Perfil</button>
+    <button class="paso" role="tab" data-ir="senal" aria-selected="false">2 · Señal</button>
+    <button class="paso" role="tab" data-ir="ordenes" aria-selected="false">3 · Órdenes</button>
+    <button class="paso" role="tab" data-ir="cartera" aria-selected="false">4 · Cartera</button>
+    <button class="paso" role="tab" data-ir="backtest" aria-selected="false">5 · Backtest</button>
   </nav>
 
   <!-- 1 · Perfil -->
@@ -183,10 +222,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       <div class="resultado-perfil">
         <div class="serif" id="perfil-nombre">—</div>
         <div style="flex:1; min-width:260px">
-          <div class="barra" aria-hidden="true"><span class="b-indice" id="perfil-b1"></span><span class="b-efectivo" id="perfil-b2"></span></div>
-          <div class="leyenda"><span><i style="background:var(--tinta)"></i><span id="perfil-pi">—</span> en el índice</span><span><i style="background:var(--linea)"></i><span id="perfil-pe">—</span> en efectivo</span></div>
+          <div class="barra multi" aria-hidden="true" id="perfil-barra"></div>
+          <div class="leyenda" id="perfil-leyenda"></div>
         </div>
       </div>
+      <p class="nota" style="margin-top:16px">Cartera objetivo del perfil. Acciones y bitcoin son activos de riesgo: la señal los sube o los baja. Bonos y oro son defensivos.</p>
       <div class="acciones"><button class="boton" data-ir="senal">Ver la señal →</button></div>
     </div>
   </section>
@@ -233,20 +273,20 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       </div>
       <div class="grafico" id="grafico"></div>
     </div>
-    <div class="acciones"><button class="boton" data-ir="aprobacion">Ver la propuesta →</button></div>
+    <div class="acciones"><button class="boton" data-ir="ordenes">Ver las órdenes →</button></div>
   </section>
 
-  <!-- 3 · Aprobación -->
-  <section id="aprobacion" class="pantalla" role="tabpanel">
+  <!-- 3 · Órdenes -->
+  <section id="ordenes" class="pantalla" role="tabpanel">
     <div class="grilla g-2">
       <div class="grilla" style="align-content:start">
         <div class="tarjeta">
-          <span class="etiqueta">Propuesta del <span id="prop-fecha">—</span></span>
-          <div id="propuesta"></div>
+          <div class="cabecera-tarjeta"><span class="etiqueta">Órdenes propuestas · <span id="ord-fecha">—</span></span><span class="nota" id="ord-resumen"></span></div>
+          <div id="ord-tabla"></div>
         </div>
         <div class="tarjeta">
           <span class="etiqueta">Motor de reglas</span>
-          <p class="nota" style="margin-top:6px">Código determinista: no depende del modelo. Revisa en orden y se detiene en la primera regla que decide.</p>
+          <p class="nota" style="margin-top:6px">Código determinista: no depende del modelo. Revisa todas las órdenes en orden y se detiene en la primera regla que decide.</p>
           <ol class="reglas" id="reglas"></ol>
           <div id="decision"></div>
           <div class="acciones" id="acciones-aprobar"></div>
@@ -254,27 +294,80 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       </div>
       <div class="grilla" style="align-content:start">
         <div class="tarjeta">
+          <span class="etiqueta">Comisiones</span>
+          <div style="margin-top:14px"><div class="segmentos" id="tarifas" role="group" aria-label="Tarifario"></div></div>
+          <p class="nota" style="margin-top:12px" id="tarifa-detalle"></p>
+        </div>
+        <div class="tarjeta">
           <span class="etiqueta">Mandato del usuario</span>
           <div class="mandato">
-            <label class="campo">Monto máximo por movimiento <input type="number" id="m-max" min="1" step="100"></label>
-            <label class="campo">Pedir confirmación desde <input type="number" id="m-umbral" min="1" step="100"></label>
+            <label class="campo">Monto máximo por orden <input type="number" id="m-max" min="1" step="100"></label>
+            <label class="campo">Pedir confirmación desde (total) <input type="number" id="m-umbral" min="1" step="100"></label>
             <div class="campo"><span>Botón de corte</span><button class="interruptor" id="m-corte" role="switch" aria-checked="false" aria-label="Botón de corte"></button></div>
           </div>
         </div>
         <div class="tarjeta">
-          <span class="etiqueta">Billetera simulada</span>
-          <div class="saldos">
-            <div class="saldo"><div class="nota">Efectivo</div><div class="serif" id="s-efectivo">—</div></div>
-            <div class="saldo"><div class="nota">Índice</div><div class="serif" id="s-indice">—</div></div>
-          </div>
-          <div class="barra" aria-hidden="true"><span class="b-indice" id="bill-b1"></span><span class="b-efectivo" id="bill-b2"></span></div>
-          <table>
-            <thead><tr><th>Cuenta</th><th class="num">Debe</th><th class="num">Haber</th></tr></thead>
-            <tbody id="asientos"></tbody>
-          </table>
-          <div class="cuadre" id="cuadre"></div>
-          <div class="acciones"><button class="boton secundario" id="reiniciar">Reiniciar la simulación</button></div>
+          <span class="etiqueta">Efectivo disponible</span>
+          <div class="kpi"><div class="valor" id="ord-efectivo">—</div><div class="sub" id="ord-total">—</div></div>
+          <div class="acciones" style="margin-top:16px"><button class="boton secundario" data-ir="cartera">Ver la cartera →</button></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Cartera -->
+  <section id="cartera" class="pantalla" role="tabpanel">
+    <div class="kpis">
+      <div class="tarjeta kpi"><span class="etiqueta">Valor total</span><div class="valor" id="k-total">—</div><div class="sub" id="k-total-sub">—</div></div>
+      <div class="tarjeta kpi"><span class="etiqueta">Resultado no realizado</span><div class="valor" id="k-nr">—</div><div class="sub">Posiciones abiertas al precio del día</div></div>
+      <div class="tarjeta kpi"><span class="etiqueta">Resultado realizado</span><div class="valor" id="k-r">—</div><div class="sub">Ventas contra costo promedio</div></div>
+      <div class="tarjeta kpi"><span class="etiqueta">Comisiones pagadas</span><div class="valor" id="k-com">—</div><div class="sub" id="k-com-sub">—</div></div>
+    </div>
+    <div class="tarjeta" style="margin-top:16px">
+      <div class="cabecera-tarjeta"><span class="etiqueta">Posiciones · valuadas al <span id="car-fecha">—</span></span><span class="nota" id="car-broker"></span></div>
+      <div class="barra multi" style="margin-top:16px" aria-hidden="true" id="car-barra"></div>
+      <div class="leyenda" id="car-leyenda"></div>
+      <div class="tabla" id="car-posiciones"></div>
+    </div>
+    <div class="tarjeta" style="margin-top:16px">
+      <span class="etiqueta">Historial de órdenes</span>
+      <div class="tabla" id="car-ordenes"></div>
+      <details class="asientos">
+        <summary>Ver asientos contables (doble entrada)</summary>
+        <div class="tabla"><table><thead><tr><th>Fecha</th><th>Cuenta</th><th>Concepto</th><th class="num">Debe</th><th class="num">Haber</th></tr></thead><tbody id="asientos"></tbody></table></div>
+      </details>
+      <div class="cuadre" id="cuadre"></div>
+      <div class="acciones"><button class="boton secundario" id="reiniciar">Reiniciar la simulación</button></div>
+    </div>
+  </section>
+
+  <!-- 5 · Backtest -->
+  <section id="backtest" class="pantalla" role="tabpanel">
+    <div class="tarjeta">
+      <div class="cabecera-tarjeta">
+        <span class="etiqueta">Backtest con costos · 10.000 iniciales · serie ilustrativa</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <div class="segmentos" id="bt-perfiles" role="group" aria-label="Perfil"></div>
+          <div class="segmentos" id="bt-tarifas" role="group" aria-label="Tarifario"></div>
+        </div>
+      </div>
+      <div class="leyenda" id="bt-leyenda" style="margin-top:16px"></div>
+      <div class="grafico" id="bt-grafico"></div>
+    </div>
+    <div class="grilla g-2" style="margin-top:16px">
+      <div class="tarjeta">
+        <span class="etiqueta">Métricas</span>
+        <div class="tabla" id="bt-metricas"></div>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta">Cómo leerlo</span>
+        <ol class="nota" style="padding-left:18px; margin:12px 0 0; display:grid; gap:8px">
+          <li>Las tres estrategias arrancan con la cartera objetivo del perfil.</li>
+          <li><b>Señal con eventos cyber</b> opera con la señal completa; <b>solo precio</b> ignora los eventos; <b>comprar y mantener</b> no opera más.</li>
+          <li>Cada orden paga la comisión del tarifario elegido. Probá cambiarlo y mirá cuánto cambia el resultado.</li>
+          <li>En el backtest todas las propuestas se ejecutan: no se simulan el mandato ni la aprobación.</li>
+        </ol>
+        <div class="alerta"><span class="etiqueta">Resultado ilustrativo</span>Los datos se armaron para que algunos eventos lleguen antes de una caída, así que la estrategia con eventos tiene ventaja por construcción. Esto muestra el mecanismo y el peso de las comisiones, no que la estrategia funcione con datos reales.</div>
       </div>
     </div>
   </section>
@@ -292,15 +385,28 @@ const num = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFr
 const pct = (x) => Math.round(x * 100) + "%";
 const fechaLarga = (iso) => { const [a, m, d] = iso.split("-"); return `${d}/${m}/${a}`; };
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const NOMBRES = { EFECTIVO: "Efectivo", INDICE: "Índice", APORTES_CLIENTE: "Aportes del cliente" };
+const cant = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 6 });
+const pct1 = (x) => (x * 100).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+const firmado = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + num.format(Math.abs(x));
+const ACTIVOS = ["ACCIONES", "BONOS", "ORO", "BTC", "EFECTIVO"];
+const NOMBRES = { ACCIONES: "Acciones", BONOS: "Bonos", ORO: "Oro", BTC: "Bitcoin", EFECTIVO: "Efectivo",
+  APORTES_CLIENTE: "Aportes del cliente", COMISIONES: "Comisiones", RESULTADO_REALIZADO: "Resultado realizado" };
+const nombreCuenta = (c) => c.startsWith("ACTIVO:") ? NOMBRES[c.slice(7)] : (NOMBRES[c] || c);
 const REGLAS = [
   "Botón de corte desactivado",
   "Activos permitidos por el mandato",
-  "Saldo suficiente",
-  "Monto dentro del máximo",
-  "Monto bajo el umbral de confirmación",
+  "Saldo suficiente para todas las órdenes",
+  "Cada orden dentro del máximo",
+  "Total bajo el umbral de confirmación",
   "Cumple todo",
 ];
+function barraActivos(pesos) {
+  return ACTIVOS.filter((a) => (pesos[a] || 0) > 0.0005).map((a) => `<span class="a-${a}" style="width:${pesos[a] * 100}%"></span>`).join("");
+}
+function leyendaActivos(pesos, decimales) {
+  return ACTIVOS.filter((a) => (pesos[a] || 0) > 0.0005).map((a) =>
+    `<span><i class="a-${a}"></i>${NOMBRES[a]} ${decimales ? pct1(pesos[a]) : pct(pesos[a])}</span>`).join("");
+}
 
 /* La página funciona de dos maneras:
    - con el servidor FastAPI (uvicorn), llamando a /api/...;
@@ -343,13 +449,17 @@ async function api(ruta, cuerpo) {
   return datos;
 }
 
-const estado = { fechas: [], indice: 0, respuestas: { horizonte: 2, caida: 2, experiencia: 2 }, propuesta: null };
+const estado = { fechas: [], indice: 0, respuestas: { horizonte: 2, caida: 2, experiencia: 2 }, propuesta: null,
+  perfil: "moderado", btPerfil: null, btTarifa: null, tarifa: "porcentual" };
+const fechaActual = () => estado.fechas[estado.indice];
 
 /* ---------- navegación ---------- */
 function ir(id) {
   document.querySelectorAll(".pantalla").forEach((p) => p.classList.toggle("activa", p.id === id));
   document.querySelectorAll(".paso").forEach((b) => b.setAttribute("aria-selected", b.dataset.ir === id));
-  if (id === "aprobacion") cargarPropuesta();
+  if (id === "ordenes") cargarOrdenes();
+  if (id === "cartera") cargarCartera();
+  if (id === "backtest") cargarBacktest();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => ir(b.dataset.ir)));
@@ -381,11 +491,10 @@ async function armarPerfil() {
   mostrarPerfil(await api("/api/perfil", estado.respuestas));
 }
 function mostrarPerfil(p) {
+  estado.perfil = p.nombre;
   $("#perfil-nombre").textContent = p.nombre[0].toUpperCase() + p.nombre.slice(1);
-  $("#perfil-pi").textContent = pct(p.peso_objetivo);
-  $("#perfil-pe").textContent = pct(1 - p.peso_objetivo);
-  $("#perfil-b1").style.width = pct(p.peso_objetivo);
-  $("#perfil-b2").style.width = pct(1 - p.peso_objetivo);
+  $("#perfil-barra").innerHTML = barraActivos(p.pesos);
+  $("#perfil-leyenda").innerHTML = leyendaActivos(p.pesos);
 }
 
 /* ---------- 2 · señal ---------- */
@@ -472,30 +581,37 @@ document.addEventListener("mousemove", (e) => {
   tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = e.clientY + 14 + "px";
 });
 
-/* ---------- 3 · aprobación ---------- */
-async function cargarPropuesta() {
-  const fecha = estado.fechas[estado.indice];
-  $("#prop-fecha").textContent = fechaLarga(fecha);
-  const [r, m] = await Promise.all([api("/api/propuesta", { fecha }), api("/api/mandato")]);
-  estado.propuesta = r;
+/* ---------- 3 · órdenes ---------- */
+async function cargarOrdenes() {
+  const fecha = fechaActual();
+  $("#ord-fecha").textContent = fechaLarga(fecha);
+  const [r, m, t, c] = await Promise.all([api("/api/propuesta", { fecha }), api("/api/mandato"), api("/api/tarifa"), api(`/api/cartera?fecha=${fecha}`)]);
+  estado.propuesta = r; estado.tarifa = t.actual;
   $("#m-max").value = m.monto_maximo; $("#m-umbral").value = m.umbral_confirmacion;
   $("#m-corte").setAttribute("aria-checked", m.corte_activo);
-  mostrarPropuesta(r);
-  mostrarBilletera(await api("/api/billetera"));
+  $("#tarifas").innerHTML = t.opciones.map((o) => `<button class="segmento" data-tarifa="${o.clave}" aria-pressed="${o.clave === t.actual}">${o.nombre}</button>`).join("");
+  const actual = t.opciones.find((o) => o.clave === t.actual);
+  $("#tarifa-detalle").innerHTML = `${actual.detalle}. Referencia: ${actual.referencia}.`;
+  document.querySelectorAll("[data-tarifa]").forEach((b) => b.addEventListener("click", async () => { await api("/api/tarifa", { clave: b.dataset.tarifa }); cargarOrdenes(); }));
+  $("#ord-efectivo").textContent = num.format(c.efectivo);
+  $("#ord-total").textContent = `de ${num.format(c.total)} en total`;
+  mostrarOrdenes(r);
 }
-function mostrarPropuesta(r) {
-  const p = r.propuesta;
-  if (!p) {
-    $("#propuesta").innerHTML = `<p class="vacio">La señal es <b>${r.senal.tipo}</b> y la billetera ya está donde tiene que estar: no hay nada que mover.</p>`;
+function mostrarOrdenes(r) {
+  if (!r.ordenes.length) {
+    $("#ord-resumen").textContent = `Señal ${r.senal}`;
+    $("#ord-tabla").innerHTML = `<p class="vacio">La señal es <b>${r.senal}</b> y la cartera ya está donde tiene que estar: no hay órdenes para este día.</p>`;
     $("#reglas").innerHTML = ""; $("#acciones-aprobar").innerHTML = "";
-    $("#decision").innerHTML = `<p class="vacio" style="padding-bottom:0">Sin propuesta, el motor no tiene nada que revisar.</p>`;
+    $("#decision").innerHTML = `<p class="vacio" style="padding-bottom:0">Sin órdenes, el motor no tiene nada que revisar.</p>`;
     return;
   }
-  $("#propuesta").innerHTML = `
-    <div class="movimiento"><span class="monto">${num.format(p.monto)}</span>
-      <span class="cuenta">${NOMBRES[p.origen]}</span><span class="flecha">→</span><span class="cuenta">${NOMBRES[p.destino]}</span></div>
-    <p class="nota">Por la señal <b>${p.senal}</b>, el peso del índice pasa de <b>${pct(p.peso_actual)}</b> a <b>${pct(p.peso_propuesto)}</b>.</p>
-    <div class="barra" style="margin-top:14px" aria-hidden="true"><span class="b-indice" style="width:${pct(p.peso_propuesto)}"></span><span class="b-efectivo" style="width:${pct(1 - p.peso_propuesto)}"></span></div>`;
+  $("#ord-resumen").textContent = `Señal ${r.senal} · ${r.ordenes.length} ${r.ordenes.length === 1 ? "orden" : "órdenes"} · ${r.tarifa.nombre.toLowerCase()}`;
+  const filas = r.ordenes.map((o) => `<tr><td><span class="punto a-${o.activo}"></span>${NOMBRES[o.activo]}</td><td><span class="lado">${o.lado === "COMPRA" ? "Compra" : "Venta"}</span></td>
+    <td class="num">${cant.format(o.cantidad)}</td><td class="num">${num.format(o.precio)}</td><td class="num">${num.format(o.monto)}</td><td class="num">${num.format(o.comision)}</td></tr>`).join("");
+  $("#ord-tabla").innerHTML = `<div class="tabla"><table><thead><tr><th>Activo</th><th>Lado</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Monto</th><th class="num">Comisión</th></tr></thead>
+    <tbody>${filas}</tbody><tfoot><tr><td colspan="4">Total</td><td class="num">${num.format(r.monto_total)}</td><td class="num">${num.format(r.comisiones)}</td></tr></tfoot></table></div>
+    <div class="comparar"><span>Antes</span><div class="barra multi">${barraActivos(r.pesos_actuales)}</div><span>Después</span><div class="barra multi">${barraActivos(r.pesos_propuestos)}</div></div>
+    <div class="leyenda">${leyendaActivos(r.pesos_propuestos)}</div>`;
   const res = r.resultado;
   $("#reglas").innerHTML = REGLAS.map((t, i) => {
     const n = i + 1;
@@ -505,35 +621,127 @@ function mostrarPropuesta(r) {
   }).join("");
   const etiquetas = { APROBAR: "Aprobada", PEDIR_CONFIRMACION: "Pide confirmación", RECHAZAR: "Rechazada" };
   $("#decision").innerHTML = `<span class="decision ${res.decision}">${etiquetas[res.decision]}</span><p class="motivo">${res.motivo}</p>`;
-  const texto = { APROBAR: "Ejecutar", PEDIR_CONFIRMACION: "Confirmar y ejecutar", RECHAZAR: "No se puede ejecutar" }[res.decision];
-  $("#acciones-aprobar").innerHTML = `<button class="boton" id="ejecutar" ${res.decision === "RECHAZAR" ? "disabled" : ""}>${texto}</button>`;
-  const b = $("#ejecutar");
-  if (res.decision !== "RECHAZAR") b.addEventListener("click", async () => {
+  const texto = { APROBAR: "Ejecutar órdenes", PEDIR_CONFIRMACION: "Confirmar y ejecutar", RECHAZAR: "Registrar el rechazo" }[res.decision];
+  $("#acciones-aprobar").innerHTML = `<button class="boton${res.decision === "RECHAZAR" ? " secundario" : ""}" id="ejecutar">${texto}</button>`;
+  $("#ejecutar").addEventListener("click", async () => {
     try {
       const a = await api("/api/aprobar", { id: r.id });
-      mostrarBilletera(a.billetera);
-      $("#acciones-aprobar").innerHTML = `<div class="aviso">${a.registrado ? "Movimiento registrado en la billetera." : a.motivo}</div>`;
-    } catch (e) { $("#acciones-aprobar").innerHTML = `<div class="aviso">${e.message}</div>`; }
+      $("#acciones-aprobar").innerHTML = `<div class="aviso">${a.registrado ? "Órdenes ejecutadas en el bróker simulado." : a.motivo} <a href="#" data-ir-link="cartera" style="color:inherit">Ver la cartera →</a></div>`;
+      $("#ord-efectivo").textContent = num.format(a.cartera.efectivo);
+    } catch (e) {
+      $("#acciones-aprobar").innerHTML = `<div class="aviso">${e.message} ${res.decision === "RECHAZAR" ? "Quedó en el historial de órdenes como rechazada." : ""}</div>`;
+    }
+    document.querySelectorAll("[data-ir-link]").forEach((l) => l.addEventListener("click", (ev) => { ev.preventDefault(); ir(l.dataset.irLink); }));
   });
 }
-function mostrarBilletera(b) {
-  const ef = b.saldos.EFECTIVO, ind = b.saldos.INDICE, tot = ef + ind || 1;
-  $("#s-efectivo").textContent = num.format(ef); $("#s-indice").textContent = num.format(ind);
-  $("#bill-b1").style.width = pct(ind / tot); $("#bill-b2").style.width = pct(ef / tot);
-  $("#asientos").innerHTML = b.lineas.map((l) =>
-    `<tr><td>${NOMBRES[l.cuenta] || l.cuenta}<div class="nota" style="font-size:12px">${l.concepto}</div></td><td class="num">${l.debe ? num.format(l.debe) : ""}</td><td class="num">${l.haber ? num.format(l.haber) : ""}</td></tr>`).join("");
-  const debe = b.lineas.reduce((a, l) => a + l.debe, 0);
-  $("#cuadre").textContent = b.cuadra ? `Debe = haber = ${num.format(debe)}. Los asientos cuadran.` : "Los asientos no cuadran.";
-}
-async function cambiarMandato(cambio) { await api("/api/mandato", cambio); await cargarPropuesta(); }
+async function cambiarMandato(cambio) { await api("/api/mandato", cambio); await cargarOrdenes(); }
 $("#m-max").addEventListener("change", (e) => +e.target.value > 0 && cambiarMandato({ monto_maximo: +e.target.value }));
 $("#m-umbral").addEventListener("change", (e) => +e.target.value > 0 && cambiarMandato({ umbral_confirmacion: +e.target.value }));
 $("#m-corte").addEventListener("click", (e) => cambiarMandato({ corte_activo: e.currentTarget.getAttribute("aria-checked") !== "true" }));
-$("#reiniciar").addEventListener("click", async () => { await api("/api/reiniciar", {}); await api("/api/perfil", estado.respuestas); await cargarPropuesta(); });
+
+/* ---------- 4 · cartera ---------- */
+async function cargarCartera() {
+  const c = await api(`/api/cartera?fecha=${fechaActual()}`);
+  $("#car-fecha").textContent = fechaLarga(c.fecha);
+  $("#car-broker").textContent = `${c.broker} · misma interfaz que un conector a IBKR paper o Binance testnet`;
+  const cambio = c.total - c.aportes;
+  $("#k-total").textContent = num.format(c.total);
+  $("#k-total-sub").textContent = `${firmado(cambio)} (${(cambio >= 0 ? "+" : "−") + pct1(Math.abs(cambio) / c.aportes)}) sobre ${num.format(c.aportes)} aportados`;
+  $("#k-nr").textContent = firmado(c.resultado_no_realizado);
+  $("#k-r").textContent = firmado(c.resultado_realizado);
+  $("#k-com").textContent = num.format(c.comisiones);
+  const ejecutadas = c.ordenes.filter((o) => o.estado === "EJECUTADA").length;
+  $("#k-com-sub").textContent = `${ejecutadas} ${ejecutadas === 1 ? "orden ejecutada" : "órdenes ejecutadas"}`;
+  const pesos = { EFECTIVO: c.total ? c.efectivo / c.total : 1 };
+  c.posiciones.forEach((p) => { pesos[p.activo] = p.peso; });
+  $("#car-barra").innerHTML = barraActivos(pesos);
+  $("#car-leyenda").innerHTML = leyendaActivos(pesos, true);
+  $("#car-posiciones").innerHTML = c.posiciones.length ? `<table><thead><tr><th>Activo</th><th class="num">Cantidad</th><th class="num">Costo prom.</th><th class="num">Precio</th><th class="num">Valor</th><th class="num">Resultado</th><th class="num">Peso</th></tr></thead><tbody>
+    ${c.posiciones.map((p) => `<tr><td><span class="punto a-${p.activo}"></span>${NOMBRES[p.activo]}</td><td class="num">${cant.format(p.cantidad)}</td><td class="num">${num.format(p.costo_promedio)}</td>
+      <td class="num">${num.format(p.precio)}</td><td class="num">${num.format(p.valor)}</td><td class="num${p.resultado < 0 ? " negativo" : ""}">${firmado(p.resultado)} <span class="nota">(${(p.resultado >= 0 ? "+" : "−") + pct1(Math.abs(p.resultado) / p.costo)})</span></td><td class="num">${pct1(p.peso)}</td></tr>`).join("")}
+    <tr><td><span class="punto a-EFECTIVO"></span>Efectivo</td><td></td><td></td><td></td><td class="num">${num.format(c.efectivo)}</td><td></td><td class="num">${pct1(pesos.EFECTIVO)}</td></tr></tbody>
+    <tfoot><tr><td colspan="4">Total</td><td class="num">${num.format(c.total)}</td><td class="num">${firmado(c.resultado_no_realizado)}</td><td class="num">100%</td></tr></tfoot></table>`
+    : `<p class="vacio">Todavía no hay posiciones: todo está en efectivo (${num.format(c.efectivo)}). Ejecutá las órdenes de un día con señal BUY.</p>`;
+  $("#car-ordenes").innerHTML = c.ordenes.length ? `<table><thead><tr><th>Fecha</th><th>Activo</th><th>Lado</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Monto</th><th class="num">Comisión</th><th>Estado</th></tr></thead><tbody>
+    ${c.ordenes.map((o) => `<tr${o.motivo ? ` data-tip="${o.motivo.replace(/"/g, "&quot;")}"` : ""}><td>${fechaLarga(o.fecha)}</td><td><span class="punto a-${o.activo}"></span>${NOMBRES[o.activo]}</td><td><span class="lado">${o.lado === "COMPRA" ? "Compra" : "Venta"}</span></td>
+      <td class="num">${cant.format(o.cantidad)}</td><td class="num">${num.format(o.precio)}</td><td class="num">${num.format(o.monto)}</td><td class="num">${num.format(o.comision)}</td><td><span class="estado-orden ${o.estado}">${o.estado === "EJECUTADA" ? "Ejecutada" : "Rechazada"}</span></td></tr>`).join("")}</tbody></table>`
+    : `<p class="vacio">Sin órdenes todavía.</p>`;
+  $("#asientos").innerHTML = c.lineas.map((l) =>
+    `<tr><td>${l.fecha ? fechaLarga(l.fecha) : "—"}</td><td>${nombreCuenta(l.cuenta)}</td><td class="nota">${l.concepto}</td><td class="num">${l.debe ? num.format(l.debe) : ""}</td><td class="num">${l.haber ? num.format(l.haber) : ""}</td></tr>`).join("");
+  const debe = c.lineas.reduce((a, l) => a + l.debe, 0);
+  $("#cuadre").textContent = c.cuadra ? `${c.lineas.length} líneas · debe = haber = ${num.format(debe)}. Los asientos cuadran.` : "Los asientos no cuadran.";
+}
+$("#reiniciar").addEventListener("click", async () => { await api("/api/reiniciar", {}); await api("/api/perfil", estado.respuestas); await cargarCartera(); });
+
+/* ---------- 5 · backtest ---------- */
+const ESTILO_BT = { senal: { color: "--rojo", ancho: 2.25 }, precio: { color: "--gris", ancho: 1.75 }, mantener: { color: "--tinta", ancho: 1.5, guion: "6 5" } };
+async function cargarBacktest() {
+  estado.btPerfil = estado.btPerfil || estado.perfil;
+  estado.btTarifa = estado.btTarifa || estado.tarifa;
+  $("#bt-perfiles").innerHTML = ["conservador", "moderado", "agresivo"].map((p) => `<button class="segmento" data-bt-perfil="${p}" aria-pressed="${p === estado.btPerfil}">${p[0].toUpperCase() + p.slice(1)}</button>`).join("");
+  $("#bt-tarifas").innerHTML = [["porcentual", "Porcentual"], ["fija", "Fija"], ["ninguna", "Sin comisiones"]].map(([k, n]) => `<button class="segmento" data-bt-tarifa="${k}" aria-pressed="${k === estado.btTarifa}">${n}</button>`).join("");
+  document.querySelectorAll("[data-bt-perfil]").forEach((b) => b.addEventListener("click", () => { estado.btPerfil = b.dataset.btPerfil; cargarBacktest(); }));
+  document.querySelectorAll("[data-bt-tarifa]").forEach((b) => b.addEventListener("click", () => { estado.btTarifa = b.dataset.btTarifa; cargarBacktest(); }));
+  const r = await api(`/api/backtest?perfil=${estado.btPerfil}&tarifa=${estado.btTarifa}`);
+  estado.bt = r;
+  $("#bt-leyenda").innerHTML = r.estrategias.map((e) => `<span><i style="background:${e.clave === "mantener" ? "repeating-linear-gradient(90deg,var(--tinta) 0 4px,transparent 4px 7px)" : `var(${ESTILO_BT[e.clave].color})`}; height:2px; width:18px; vertical-align:3px"></i>${e.nombre}</span>`).join("")
+    + `<span><i style="background:var(--rojo); border-radius:50%"></i>Evento cyber grave</span>`;
+  dibujarBacktest(r);
+  const m = r.estrategias.map((e) => e.metricas);
+  const filas = [
+    ["Valor final", (x) => num.format(x.valor_final)],
+    ["Retorno total", (x) => (x.retorno_total >= 0 ? "+" : "−") + pct1(Math.abs(x.retorno_total))],
+    ["Retorno anualizado", (x) => (x.retorno_anual >= 0 ? "+" : "−") + pct1(Math.abs(x.retorno_anual))],
+    ["Volatilidad anualizada", (x) => pct1(x.volatilidad_anual)],
+    ["Sharpe", (x) => x.sharpe.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })],
+    ["Máxima caída", (x) => "−" + pct1(Math.abs(x.maxima_caida))],
+    ["Comisiones pagadas", (x) => num.format(x.comisiones)],
+    ["Órdenes", (x) => x.ordenes],
+  ];
+  $("#bt-metricas").innerHTML = `<table><thead><tr><th></th>${r.estrategias.map((e) => `<th class="num">${e.nombre}</th>`).join("")}</tr></thead><tbody>
+    ${filas.map(([t, f]) => `<tr><td>${t}</td>${m.map((x) => `<td class="num">${f(x)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <p class="nota" style="margin-top:12px">Sharpe con tasa libre de riesgo cero, anualizado con 252 días. Tarifario: ${r.tarifa.nombre.toLowerCase()} (${r.tarifa.detalle}).</p>`;
+}
+function dibujarBacktest(r) {
+  const W = 1000, H = 340, ml = 8, mr = 70, mt = 30, mb = 34;
+  const n = r.fechas.length;
+  const todos = r.estrategias.flatMap((e) => e.valores);
+  let lo = Math.min(...todos, 10000), hi = Math.max(...todos, 10000); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const x = (i) => ml + (i / (n - 1)) * (W - ml - mr);
+  const y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
+  const idx = Object.fromEntries(r.fechas.map((f, i) => [f, i]));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valor de la cartera según cada estrategia">`;
+  // Etiquetas de valor final, separadas para que no se pisen
+  const finales = r.estrategias.map((e) => ({ e, yy: y(e.valores[n - 1]) })).sort((a, b) => a.yy - b.yy);
+  for (let k = 1; k < finales.length; k++) finales[k].yy = Math.max(finales[k].yy, finales[k - 1].yy + 15);
+  for (let k = 0; k <= 4; k++) {
+    const v = lo + (k / 4) * (hi - lo);
+    s += `<line x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--linea")}" stroke-width="1"/>`;
+    if (finales.every((f) => Math.abs(f.yy - y(v)) > 14)) s += `<text x="${W - mr + 8}" y="${y(v) + 4}">${Math.round(v).toLocaleString("es-AR")}</text>`;
+  }
+  s += `<line x1="${ml}" x2="${W - mr}" y1="${y(10000)}" y2="${y(10000)}" stroke="${css("--gris")}" stroke-width="1" stroke-dasharray="2 4"/>`;
+  for (const e of r.eventos) {
+    const i = idx[e.fecha]; if (i === undefined) continue;
+    s += `<line x1="${x(i)}" x2="${x(i)}" y1="${mt - 8}" y2="${H - mb}" stroke="${css("--rojo")}" stroke-width="1" stroke-dasharray="3 5" opacity=".7"/>`;
+    s += `<circle cx="${x(i)}" cy="${mt - 14}" r="5" fill="${css("--rojo")}" data-tip="${fechaLarga(e.fecha)} · ${e.descripcion}"/>`;
+  }
+  for (const e of [...r.estrategias].reverse()) {
+    const st = ESTILO_BT[e.clave];
+    s += `<path d="${e.valores.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join(" ")}" fill="none" stroke="${css(st.color)}" stroke-width="${st.ancho}" ${st.guion ? `stroke-dasharray="${st.guion}"` : ""} stroke-linejoin="round"/>`;
+  }
+  for (const { e, yy } of finales) {
+    s += `<text x="${W - mr + 8}" y="${yy + 4}" style="fill:${css(ESTILO_BT[e.clave].color)}; font-weight:500">${Math.round(e.valores[n - 1]).toLocaleString("es-AR")}</text>`;
+  }
+  s += `<text x="${ml}" y="${H - 8}">${fechaLarga(r.fechas[0])}</text><text x="${W - mr}" y="${H - 8}" text-anchor="end">${fechaLarga(r.fechas[n - 1])}</text>`;
+  const paso = (W - ml - mr) / (n - 1);
+  r.fechas.forEach((f, i) => { if (i % 2 === 0) s += `<rect x="${x(i) - paso}" y="${mt}" width="${paso * 2}" height="${H - mt - mb}" fill="transparent" data-tip="${fechaLarga(f)} · ${r.estrategias.map((e) => `${e.nombre}: ${num.format(e.valores[i])}`).join(" · ")}"/>`; });
+  s += `</svg>`;
+  $("#bt-grafico").innerHTML = s;
+}
 
 /* ---------- inicio ---------- */
 iniciarMotor().then(armarPerfil).then(armarSenal).catch((e) => { $("#carga").hidden = false; $("#carga").textContent = "No se pudo cargar el motor del prototipo: " + e.message; });
-matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => mostrarSenal());
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { mostrarSenal(); if (estado.bt) dibujarBacktest(estado.bt); });
 </script>
 </body>
 </html>

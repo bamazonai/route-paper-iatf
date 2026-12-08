@@ -81,6 +81,7 @@ Español claro e impersonal, como el resto del repo ("se valida", "se entrena").
 - **Fondo:** tinta cálida (`#0F0E0D`) con un brillo rojo muy suave arriba y una retícula de 72 px que se desvanece hacia abajo. En claro, el fondo es hueso.
 - **Tipografía:** Poppins (400, 500 y 600) para todo, con tracking cerrado (−0.03em) en títulos y cifras, y cifras tabulares. Ahí no se usa DM Serif Display.
 - **Color:** los mismos tokens (`rojo`, `rojo_fill`, `tinta`, `hueso`, `gris`, `linea`). El rojo marca el estado activo, los eventos cyber y las alertas; BUY va en tinta, HOLD en línea y SELL en gris. No se agregan colores nuevos.
+- **Activos:** acciones, bitcoin, oro y bonos van en tonos de tinta (100%, 68%, 44% y 24% sobre el papel) y el efectivo en `linea`. En el backtest, la estrategia con eventos cyber va en rojo, la de solo precio en gris y comprar y mantener en tinta punteada.
 - **Formas:** tarjetas de radio 18 con borde de 1 px; pastillas redondas para los pasos, los botones y los estados.
 - **Temas:** el oscuro es el principal; el claro sale por `prefers-color-scheme: light`.
 - **Capturas:** cuando cambia la interfaz, se regeneran las capturas de `prototipo/docs/img/` en los dos temas.

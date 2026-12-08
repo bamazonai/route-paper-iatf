@@ -11,7 +11,7 @@
 
 Hoja de ruta para el curso **IA aplicado a FinTech** (CEIA). La idea de partida es un robo-advisor que se conecte con billeteras virtuales y que pueda ofrecerse a bancos.
 
-**Prototipo:** [prototipo/](../prototipo/), con las tres pantallas, la API y el motor de reglas. Se puede probar en el navegador en https://bamazonai.github.io/route-paper-iatf/.
+**Prototipo:** [prototipo/](../prototipo/), con cartera multi-activo, órdenes con comisiones, motor de reglas y backtest. Se puede probar en el navegador en https://bamazonai.github.io/route-paper-iatf/.
 
 El proyecto se apoya en el TIF. El motor de señales sale de ahí, y lo nuevo es la conexión con billeteras, un sitio mínimo y una propuesta para bancos. El detalle de cada fase del TIF está en [fases/](../fases/).
 
